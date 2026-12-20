@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jimmy Buildings LLC · Masonry & Block · South Florida</title>
+<meta name="claude:search" content="Bilingual one-page website for a masonry contractor, told as an interactive story. It opens as a flippable virtual business card, then a 3D block house builds itself as you scroll, followed by services, real jobsite photos, walkthrough videos and a quote builder. Navy and gold, like a company landing page or digital business card.">
+<meta name="description" content="Jimmy Buildings LLC — CMU block walls, infill, lintels and cell fills for general contractors in South Florida. Hablamos español. (786) 772-8899.">
+<meta name="theme-color" content="#13203A">
+<meta property="og:title" content="Jimmy Buildings LLC">
+<meta property="og:description" content="Masonry & block walls built right, on schedule. South Florida.">
+<meta property="og:image" content="https://jimmybuildings.com/assets/img/logo.png">
+<meta property="og:url" content="https://jimmybuildings.com/">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"GeneralContractor","name":"Jimmy Buildings LLC","url":"https://jimmybuildings.com","logo":"https://jimmybuildings.com/assets/img/logo.png","telephone":"+1-786-772-8899","email":"jb@jimmybuildings.com","areaServed":"South Florida","knowsLanguage":["en","es"],"description":"Masonry crew: CMU block walls, infill and openings, lintels and cell fills."}
+</script>
+<style>
+:root{--deep:#0f1a30;--navy:#13203A;--navy2:#1B2B4C;--gold:#FBB53F;--gold2:#ffd27f;--mute:#C9D3E6;--line:rgba(201,211,230,.14);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--navy);color:#fff;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+a{color:var(--gold);text-decoration:none}
+button{font:inherit;cursor:pointer}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1140px,90vw);margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:.6em;font:700 12px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.kicker:before{content:"";width:26px;height:2px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.3em;border-radius:12px;border:1.5px solid var(--gold);color:var(--gold);background:transparent;font-weight:600;transition:.2s}
+.btn:hover{background:rgba(251,181,63,.1)}
+.btn.solid{background:var(--gold);color:var(--deep)}
+.btn.solid:hover{background:var(--gold2)}
+.btn svg{width:18px;height:18px}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);background:linear-gradient(var(--navy) 30%,transparent);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;opacity:0;transform:translateY(-6px);transition:.35s}
+body.past-card .brand{opacity:1;transform:none}
+.brand img{width:36px;height:36px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(15,26,48,.6);backdrop-filter:blur(6px)}
+.lang button{border:0;background:none;color:var(--mute);padding:6px 12px;font-size:13px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+
+/* chapter rail */
+.rail{position:fixed;right:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--mute);font-size:12px;font-weight:600}
+.rail a span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap}
+.rail a:hover span,.rail a.on span{opacity:1;transform:none}
+.rail a i{width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);transition:.25s}
+.rail a.on i{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+@media (max-width:760px){.rail{display:none}}
+
+/* 01 card */
+#card{min-height:100svh;display:grid;place-items:center;padding:90px 5vw 60px;position:relative;overflow:hidden}
+#card:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(60% 50% at 50% 45%,rgba(251,181,63,.12),transparent 70%),
+ repeating-linear-gradient(0deg,transparent 0 39px,rgba(201,211,230,.05) 39px 40px),
+ repeating-linear-gradient(90deg,transparent 0 79px,rgba(201,211,230,.05) 79px 80px);pointer-events:none}
+.card-zone{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+.scene{width:min(560px,90vw);aspect-ratio:1.75;perspective:1400px}
+.bcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.bcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(251,181,63,.35) inset}
+.front{background:linear-gradient(135deg,#1e3058,#13203A 60%);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6%;padding:7%}
+.front:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.10) 50%,transparent 65%);transform:translateX(var(--shine,-60%));transition:transform .2s}
+.front img{width:clamp(110px,30vw,190px);filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+.front h1{font-size:clamp(26px,5.2vw,40px)}
+.front h1 small{display:block;font:700 clamp(11px,1.6vw,13px)/1.3 Inter;letter-spacing:.3em;color:var(--gold);margin-top:6px}
+.front p{color:var(--mute);font-size:clamp(12px,1.9vw,15px);margin-top:10px}
+.tap{position:absolute;right:16px;bottom:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8}
+.back{transform:rotateY(180deg);background:#f4f1ea;color:var(--navy);display:grid;grid-template-columns:1fr auto;gap:5%;padding:6.5% 7%;align-items:center}
+.back:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--gold)}
+.back h2{font-size:clamp(18px,3.4vw,26px)}
+.back .role{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a45;font-weight:700;margin-bottom:10px}
+.back ul{list-style:none;display:grid;gap:6px;font-size:clamp(13px,2.2vw,16px);font-weight:600}
+.back li a{color:var(--navy);display:flex;align-items:center;gap:8px}
+.back li svg{width:16px;height:16px;flex:none;color:#b07a12}
+.back .qr{width:clamp(80px,18vw,120px);text-align:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a6a45;font-weight:700}
+.back .qr img{width:100%;margin-bottom:4px}
+.card-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font-size:13px;margin-top:10px}
+.scroll-hint b{width:22px;height:36px;border:2px solid var(--mute);border-radius:12px;position:relative}
+.scroll-hint b:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:dot 1.6s infinite}
+@keyframes dot{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* 02 build */
+#build{height:420vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.build-ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:96px max(5vw,18px) 34px}
+.build-head h2{font-size:clamp(30px,5vw,56px);max-width:12ch;margin-top:12px}
+.steps{display:grid;gap:10px;max-width:420px}
+.step{background:rgba(15,26,48,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:3px solid transparent;border-radius:14px;padding:12px 16px;opacity:.45;transform:translateX(-6px);transition:.35s}
+.step.on{opacity:1;transform:none;border-left-color:var(--gold)}
+.step b{display:block;font-size:15px}
+.step span{font-size:13.5px;color:var(--mute)}
+.meter{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.count{font-family:Bitter;font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1;color:var(--gold)}
+.count small{display:block;font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.bar{flex:1;max-width:360px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.gl-fallback{position:absolute;inset:0;background:center/cover url(assets/img/p7.webp);opacity:.35;display:none}
+.no-gl .gl-fallback{display:block}
+@media (max-width:760px){.steps{max-width:none}.step{display:none;padding:10px 14px}.step.on{display:block}.rail-ctl{justify-content:flex-start}}
+
+/* sections */
+section.chap{padding:120px 0}
+.chap-head{display:flex;flex-direction:column;gap:14px;margin-bottom:46px;max-width:720px}
+.chap-head h2{font-size:clamp(32px,5vw,54px)}
+.chap-head p{color:var(--mute);font-size:18px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* 03 services */
+#services{background:linear-gradient(var(--navy),var(--navy2))}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.svc article{position:relative;padding:26px 24px 24px;border:1px solid var(--line);border-radius:var(--r);background:rgba(15,26,48,.5);overflow:hidden;transition:.3s}
+.svc article:hover{border-color:rgba(251,181,63,.55);transform:translateY(-4px)}
+.svc .n{position:absolute;right:18px;top:12px;font:800 48px Bitter;color:rgba(251,181,63,.12)}
+.svc svg{width:46px;height:46px;margin-bottom:16px}
+.svc h3{font-size:21px;margin-bottom:8px}
+.svc p{color:var(--mute);font-size:15.5px}
+.for{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.for span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+/* 04 work */
+#work{background:var(--navy2)}
+.rail-ph{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,16px) 22px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.rail-ph figure{flex:0 0 auto;width:min(330px,78vw);scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:var(--deep);position:relative}
+.rail-ph img{width:100%;height:440px;object-fit:cover;transition:transform .6s}
+.rail-ph figure:hover img{transform:scale(1.04)}
+.rail-ph figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,17,32,.92));font-size:14.5px;font-weight:500}
+.rail-ctl{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.tag{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--gold);color:var(--deep);font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase}
+
+/* 05 vision */
+#vision{background:linear-gradient(var(--navy2),var(--navy))}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.vid{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:9/16;border:1px solid var(--line)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 50%,rgba(10,17,32,.85));border:0;color:#fff}
+.vid .play i{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.25s}
+.vid .play i:after{content:"";border-left:18px solid var(--deep);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vid:hover .play i{transform:scale(1.08)}
+.vid.playing .play{opacity:0}
+.vid .cap{position:absolute;left:14px;right:14px;bottom:14px;pointer-events:none}
+.vid .cap b{display:block;font-family:Bitter;font-size:19px;margin-top:6px}
+.vid.playing .cap{opacity:0;transition:.3s}
+.ai-note{margin-top:16px;font-size:13.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}
+.ai-note:before{content:"i";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font:700 11px Inter}
+
+/* 06 contact */
+#contact{background:var(--deep);position:relative;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.direct{display:grid;gap:12px}
+.direct a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;color:#fff;transition:.2s}
+.direct a:hover{border-color:var(--gold);background:rgba(251,181,63,.06)}
+.direct a i{width:42px;height:42px;border-radius:12px;background:rgba(251,181,63,.12);display:grid;place-items:center;flex:none}
+.direct a i svg{width:20px;height:20px;color:var(--gold)}
+.direct small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.quote{padding:26px;border-radius:var(--r);background:var(--navy2);border:1px solid var(--line)}
+.quote h3{font-size:24px;margin-bottom:6px}
+.quote p{color:var(--mute);font-size:15px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{border:1px solid var(--line);background:none;color:var(--mute);padding:8px 13px;border-radius:999px;font-size:14px;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--gold);color:var(--deep);border-color:var(--gold);font-weight:600}
+.quote label{display:block;font-size:13px;color:var(--mute);margin:10px 0 6px}
+.quote input,.quote textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:#fff;font:inherit;font-size:15px}
+.quote textarea{min-height:90px;resize:vertical}
+.quote .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer{background:#0b1426;padding:34px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer img{width:34px;vertical-align:middle;margin-right:8px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.35);transform:scale(0);transition:transform .3s}
+body.past-card .wa-float{transform:scale(1)}
+.wa-float svg{width:28px;height:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--gold);color:var(--deep);padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;z-index:70;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4a2 2 0 0 1-2-2V6c0-1.1.9-2 2-2zm8 7 8-5H4zm0 2L4 8v10h16V8z"/></symbol>
+ <symbol id="i-web" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.7C29 8.7 23 3 16 3zm7.4 18c-.3.9-1.8 1.7-2.5 1.8-.6.1-1.5.1-2.4-.2-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6.3.7 1 2.4 1.1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.2.8-.1.2-.3.9-1.1 1.2-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.4.1.3.1.9-.2 1.8z"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h10.3a6 6 0 0 1-.3-2c0-1.4.5-2.8 1.3-3.8-1.2-.1-2.3-.2-3.3-.2zm7 1v-3h-2v3h-3v2h3v3h2v-3h3v-2z"/></symbol>
+ <symbol id="i-block" viewBox="0 0 40 40"><rect x="2" y="8" width="16" height="10" rx="1" fill="#FBB53F"/><rect x="21" y="8" width="17" height="10" rx="1" fill="#FBB53F" opacity=".6"/><rect x="2" y="21" width="8" height="10" rx="1" fill="#FBB53F" opacity=".6"/><rect x="13" y="21" width="17" height="10" rx="1" fill="#FBB53F"/><rect x="33" y="21" width="5" height="10" rx="1" fill="#FBB53F" opacity=".6"/></symbol>
+</svg>
+
+<header class="top">
+ <a class="brand" href="#card"><img src="assets/img/logo.png" alt=""><span>Jimmy Buildings</span></a>
+ <div class="lang" role="group" aria-label="Language"><button data-set="es" aria-pressed="true">ES</button><button data-set="en" aria-pressed="false">EN</button></div>
+</header>
+
+<nav class="rail" aria-label="Chapters">
+ <a href="#card"><span data-es="Tarjeta" data-en="Card">Tarjeta</span><i></i></a>
+ <a href="#build"><span data-es="Cómo construimos" data-en="How we build">Cómo construimos</span><i></i></a>
+ <a href="#services"><span data-es="Servicios" data-en="Services">Servicios</span><i></i></a>
+ <a href="#work"><span data-es="Obra real" data-en="Real work">Obra real</span><i></i></a>
+ <a href="#vision"><span data-es="Tu proyecto" data-en="Your project">Tu proyecto</span><i></i></a>
+ <a href="#contact"><span data-es="Contacto" data-en="Contact">Contacto</span><i></i></a>
+</nav>
+
+<main>
+<!-- 01 · The business card -->
+<section id="card" data-chap>
+ <div class="card-zone">
+  <div class="scene">
+   <div class="bcard" id="bcard" role="button" tabindex="0" aria-label="Flip card / Voltear tarjeta">
+    <div class="face front">
+     <img src="assets/img/logo.png" alt="Jimmy Buildings logo">
+     <div>
+      <h1>Jimmy Buildings<small>LLC</small></h1>
+      <p data-es="Albañilería y muros de bloque · Sur de la Florida" data-en="Masonry & block walls · South Florida">Albañilería y muros de bloque · Sur de la Florida</p>
+     </div>
+     <span class="tap" data-es="Toca para voltear ↻" data-en="Tap to flip ↻">Toca para voltear ↻</span>
+    </div>
+    <div class="face back">
+     <div>
+      <h2>Jimmy Buildings LLC</h2>
+      <div class="role" data-es="Albañilería · Bloque CMU" data-en="Masonry · CMU block">Albañilería · Bloque CMU</div>
+      <ul>
+       <li><a href="tel:+17867728899"><svg><use href="#i-phone"/></svg>(786) 772-8899</a></li>
+       <li><a href="mailto:jb@jimmybuildings.com"><svg><use href="#i-mail"/></svg>jb@jimmybuildings.com</a></li>
+       <li><a href="https://wa.me/17867728899" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></li>
+       <li><a href="https://jimmybuildings.com"><svg><use href="#i-web"/></svg>jimmybuildings.com</a></li>
+      </ul>
+     </div>
+     <div class="qr"><img src="assets/img/qr.svg" alt="QR jimmybuildings.com"><span data-es="Escanéame" data-en="Scan me">Escanéame</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="card-acts">
+   <button class="btn solid" id="vcf"><svg><use href="#i-save"/></svg><span data-es="Guardar contacto" data-en="Save contact">Guardar contacto</span></button>
+   <a class="btn" href="tel:+17867728899"><svg><use href="#i-phone"/></svg><span data-es="Llamar" data-en="Call">Llamar</span></a>
+   <a class="btn" href="https://wa.me/17867728899" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+   <button class="btn" id="share"><span data-es="Compartir tarjeta" data-en="Share card">Compartir tarjeta</span></button>
+  </div>
+  <a class="scroll-hint" href="#build"><b></b><span data-es="Desliza: mira cómo levantamos una obra" data-en="Scroll: watch us raise a building">Desliza: mira cómo levantamos una obra</span></a>
+ </div>
+</section>
+
+<!-- 02 · Scroll-driven 3D build -->
+<section id="build" data-chap>
+ <div class="stick">
+  <div class="gl-fallback"></div>
+  <canvas id="gl" aria-label="3D animation: a block house being built"></canvas>
+  <div class="build-ui">
+   <div class="build-head">
+    <span class="kicker" data-es="Capítulo 02 · Cómo construimos" data-en="Chapter 02 · How we build">Capítulo 02 · Cómo construimos</span>
+    <h2 data-es="Bloque a bloque, a nivel y a plomo." data-en="Block by block, level and plumb.">Bloque a bloque, a nivel y a plomo.</h2>
+   </div>
+   <div>
+    <div class="steps">
+     <div class="step" data-at="0"><b data-es="1 · La base" data-en="1 · The base">1 · La base</b><span data-es="Losa y trazado listos: el muro empieza derecho desde la primera hilada." data-en="Slab and layout ready: the wall starts straight from the first course.">Losa y trazado listos: el muro empieza derecho desde la primera hilada.</span></div>
+     <div class="step" data-at=".12"><b data-es="2 · Muros de bloque CMU" data-en="2 · CMU block walls">2 · Muros de bloque CMU</b><span data-es="Hilada por hilada, con traslape y vanos para puertas y ventanas." data-en="Course by course, running bond, openings for doors and windows.">Hilada por hilada, con traslape y vanos para puertas y ventanas.</span></div>
+     <div class="step" data-at=".66"><b data-es="3 · Dinteles y viga de amarre" data-en="3 · Lintels & bond beam">3 · Dinteles y viga de amarre</b><span data-es="Celdas rellenas y amarre listos para inspección." data-en="Grouted cells and tie beam, ready for inspection.">Celdas rellenas y amarre listos para inspección.</span></div>
+     <div class="step" data-at=".8"><b data-es="4 · Lista para el techo" data-en="4 · Ready for the roof">4 · Lista para el techo</b><span data-es="Entregamos la estructura al siguiente oficio, a tiempo." data-en="We hand the structure to the next trade, on schedule.">Entregamos la estructura al siguiente oficio, a tiempo.</span></div>
+    </div>
+    <div class="meter" style="margin-top:18px">
+     <div class="count"><span id="nblocks">0</span><small data-es="bloques colocados" data-en="blocks laid">bloques colocados</small></div>
+     <div class="bar"><i id="bar"></i></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 03 · Services -->
+<section class="chap" id="services" data-chap>
+ <div class="wrap">
+  <div class="chap-head reveal">
+   <span class="kicker" data-es="Capítulo 03 · Servicios" data-en="Chapter 03 · Services">Capítulo 03 · Servicios</span>
+   <h2 data-es="La cuadrilla de albañilería que tu obra necesita." data-en="The masonry crew your project needs.">La cuadrilla de albañilería que tu obra necesita.</h2>
+   <p data-es="Trabajamos para contratistas generales y dueños de obra en el sur de la Florida, desde la planta baja hasta el último piso. We speak English." data-en="We work for general contractors and owners across South Florida, from ground level to the top floor. Hablamos español.">Trabajamos para contratistas generales y dueños de obra en el sur de la Florida, desde la planta baja hasta el último piso. We speak English.</p>
+  </div>
+  <div class="svc">
+   <article class="reveal"><span class="n">01</span><svg><use href="#i-block"/></svg><h3 data-es="Instalación de bloque (CMU)" data-en="Block installing (CMU)">Instalación de bloque (CMU)</h3><p data-es="Muros de carga y divisorios en bloque de concreto, nivelados y a plomo." data-en="Load-bearing and partition walls in concrete block, laid true and plumb.">Muros de carga y divisorios en bloque de concreto, nivelados y a plomo.</p></article>
+   <article class="reveal"><span class="n">02</span><svg><use href="#i-block"/></svg><h3 data-es="Rellenos y cierre de vanos" data-en="Infill walls & openings">Rellenos y cierre de vanos</h3><p data-es="Cierre de vanos entre vigas y losas, alrededor de puertas, ductos e instalaciones." data-en="Closing openings between beams and slabs, around doors, ducts and MEP.">Cierre de vanos entre vigas y losas, alrededor de puertas, ductos e instalaciones.</p></article>
+   <article class="reveal"><span class="n">03</span><svg><use href="#i-block"/></svg><h3 data-es="Dinteles y llenado de celdas" data-en="Lintels & cell fills">Dinteles y llenado de celdas</h3><p data-es="Vigas de amarre, dinteles y celdas rellenas, listas para inspección." data-en="Bond beams, lintels and grouted cells ready for inspection.">Vigas de amarre, dinteles y celdas rellenas, listas para inspección.</p></article>
+   <article class="reveal"><span class="n">04</span><svg><use href="#i-block"/></svg><h3 data-es="Comercial y residencial" data-en="Commercial & residential">Comercial y residencial</h3><p data-es="Edificios de mediana altura, locales comerciales, ampliaciones y viviendas." data-en="Mid-rise buildings, retail ground floors, additions and homes.">Edificios de mediana altura, locales comerciales, ampliaciones y viviendas.</p></article>
+  </div>
+  <div class="for reveal"><span data-es="Contratistas generales" data-en="General contractors">Contratistas generales</span><span data-es="Ampliaciones" data-en="Additions">Ampliaciones</span><span data-es="Casas nuevas" data-en="New homes">Casas nuevas</span><span data-es="Locales comerciales" data-en="Retail">Locales comerciales</span><span data-es="Edificios de mediana altura" data-en="Mid-rise">Edificios de mediana altura</span></div>
+ </div>
+</section>
+
+<!-- 04 · Real work -->
+<section class="chap" id="work" data-chap>
+ <div class="wrap">
+  <div class="chap-head reveal">
+   <span class="kicker" data-es="Capítulo 04 · Obra real" data-en="Chapter 04 · Real work">Capítulo 04 · Obra real</span>
+   <h2 data-es="Así se ve nuestro trabajo en obra." data-en="This is our work on site.">Así se ve nuestro trabajo en obra.</h2>
+   <p data-es="Fotos de proyectos donde ha trabajado nuestra cuadrilla." data-en="Photos from projects our crew has worked on.">Fotos de proyectos donde ha trabajado nuestra cuadrilla.</p>
+  </div>
+ </div>
+ <div class="rail-ph reveal" id="photos" tabindex="0">
+  <figure><img loading="lazy" src="assets/img/p7.webp" alt=""><figcaption data-es="Muro interior alto de bloque, edificio comercial" data-en="Tall interior block wall, commercial building">Muro interior alto de bloque, edificio comercial</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/p1.webp" alt=""><figcaption data-es="Muro exterior de bloque desde el andamio" data-en="Exterior block wall from the scaffold">Muro exterior de bloque desde el andamio</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/p2.webp" alt=""><figcaption data-es="Relleno de bloque sobre marcos de puertas" data-en="Block infill above new door frames">Relleno de bloque sobre marcos de puertas</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/p5.webp" alt=""><figcaption data-es="Muros de relleno bajo la losa" data-en="Infill walls under the slab">Muros de relleno bajo la losa</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/p6.webp" alt=""><figcaption data-es="Muro divisorio con tuberías en su lugar" data-en="Partition wall with conduits in place">Muro divisorio con tuberías en su lugar</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/p4.webp" alt=""><figcaption data-es="Bloque amarrado a la viga superior" data-en="Block tied into the beam above">Bloque amarrado a la viga superior</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/p3.webp" alt=""><figcaption data-es="Albañilería en planta baja, edificio de mediana altura" data-en="Ground-floor masonry, mid-rise project">Albañilería en planta baja, edificio de mediana altura</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/selfie.webp" alt=""><figcaption data-es="En la obra, todos los días" data-en="On site, every day">En la obra, todos los días</figcaption></figure>
+ </div>
+ <div class="wrap rail-ctl"><button class="btn" data-dir="-1" aria-label="Prev">‹</button><button class="btn" data-dir="1" aria-label="Next">›</button></div>
+</section>
+
+<!-- 05 · Vision (AI demos, clearly labelled) -->
+<section class="chap" id="vision" data-chap>
+ <div class="wrap">
+  <div class="chap-head reveal">
+   <span class="kicker" data-es="Capítulo 05 · Tu proyecto" data-en="Chapter 05 · Your project">Capítulo 05 · Tu proyecto</span>
+   <h2 data-es="Del terreno a la casa terminada." data-en="From bare lot to finished home.">Del terreno a la casa terminada.</h2>
+   <p data-es="Recorridos que muestran cómo avanza una obra de bloque, de principio a fin." data-en="Walkthroughs showing how a block project moves from start to finish.">Recorridos que muestran cómo avanza una obra de bloque, de principio a fin.</p>
+  </div>
+  <div class="vids">
+   <div class="vid reveal"><video src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button><div class="cap"><span class="tag" data-es="Nuestra marca" data-en="Our brand">Nuestra marca</span><b data-es="Construido bloque a bloque" data-en="Built block by block">Construido bloque a bloque</b></div></div>
+   <div class="vid reveal"><video src="assets/video/ampliacion.mp4" poster="assets/img/ampliacion-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Ampliación de bloque" data-en="Block addition">Ampliación de bloque</b></div></div>
+   <div class="vid reveal"><video src="assets/video/casa-nueva.mp4" poster="assets/img/casa-nueva-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Casa nueva de bloque" data-en="New block home">Casa nueva de bloque</b></div></div>
+  </div>
+  <p class="ai-note reveal" data-es="Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el proceso; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real." data-en="The addition and new-home walkthroughs are illustrative demos made with AI to show the process; they are not footage of real projects. The photos in the previous chapter are from real job sites.">Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el proceso; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real.</p>
+ </div>
+</section>
+
+<!-- 06 · Contact -->
+<section class="chap" id="contact" data-chap>
+ <div class="wrap contact-grid">
+  <div>
+   <div class="chap-head reveal" style="margin-bottom:28px">
+    <span class="kicker" data-es="Capítulo 06 · Hablemos" data-en="Chapter 06 · Let's talk">Capítulo 06 · Hablemos</span>
+    <h2 data-es="¿Listo para levantar tu próxima obra?" data-en="Ready to raise your next project?">¿Listo para levantar tu próxima obra?</h2>
+    <p data-es="Cuéntanos qué necesitas y te respondemos con una cotización." data-en="Tell us what you need and we'll get back to you with a quote.">Cuéntanos qué necesitas y te respondemos con una cotización.</p>
+   </div>
+   <div class="direct reveal">
+    <a href="tel:+17867728899"><i><svg><use href="#i-phone"/></svg></i><span><small data-es="Teléfono" data-en="Phone">Teléfono</small>(786) 772-8899</span></a>
+    <a href="https://wa.me/17867728899" target="_blank" rel="noopener"><i><svg><use href="#i-wa"/></svg></i><span><small>WhatsApp</small>(786) 772-8899</span></a>
+    <a href="mailto:jb@jimmybuildings.com"><i><svg><use href="#i-mail"/></svg></i><span><small data-es="Correo" data-en="Email">Correo</small>jb@jimmybuildings.com</span></a>
+   </div>
+  </div>
+  <form class="quote reveal" id="quote" onsubmit="return false">
+   <h3 data-es="Pide tu cotización" data-en="Request a quote">Pide tu cotización</h3>
+   <p data-es="Elige el servicio y envía el mensaje por WhatsApp o correo." data-en="Pick a service and send it by WhatsApp or email.">Elige el servicio y envía el mensaje por WhatsApp o correo.</p>
+   <div class="chips" id="chips">
+    <button type="button" aria-pressed="true" data-es="Muros de bloque" data-en="Block walls">Muros de bloque</button>
+    <button type="button" aria-pressed="false" data-es="Rellenos y vanos" data-en="Infill & openings">Rellenos y vanos</button>
+    <button type="button" aria-pressed="false" data-es="Dinteles y celdas" data-en="Lintels & cells">Dinteles y celdas</button>
+    <button type="button" aria-pressed="false" data-es="Ampliación" data-en="Addition">Ampliación</button>
+    <button type="button" aria-pressed="false" data-es="Casa nueva" data-en="New home">Casa nueva</button>
+   </div>
+   <label for="q-name" data-es="Tu nombre / empresa" data-en="Your name / company">Tu nombre / empresa</label>
+   <input id="q-name" autocomplete="name">
+   <label for="q-city" data-es="Ciudad de la obra" data-en="Project city">Ciudad de la obra</label>
+   <input id="q-city">
+   <label for="q-msg" data-es="Detalles (tamaño, fechas…)" data-en="Details (size, dates…)">Detalles (tamaño, fechas…)</label>
+   <textarea id="q-msg"></textarea>
+   <div class="acts">
+    <button type="button" class="btn solid" id="send-wa"><svg><use href="#i-wa"/></svg><span data-es="Enviar por WhatsApp" data-en="Send on WhatsApp">Enviar por WhatsApp</span></button>
+    <button type="button" class="btn" id="send-mail"><svg><use href="#i-mail"/></svg><span data-es="Enviar por correo" data-en="Send by email">Enviar por correo</span></button>
+   </div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><img src="assets/img/logo.png" alt=""><b>Jimmy Buildings LLC</b> · <span data-es="Albañilería y bloque · Sur de la Florida" data-en="Masonry & block · South Florida">Albañilería y bloque · Sur de la Florida</span></div>
+  <div>© <span id="yr">2026</span> Jimmy Buildings LLC</div>
+ </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/17867728899" target="_blank" rel="noopener" aria-label="WhatsApp"><svg style="color:#fff"><use href="#i-wa"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+ /* ---------- language ---------- */
+ var lang='es';
+ try{lang=localStorage.getItem('jbLang')||((navigator.language||'es').slice(0,2)==='en'?'en':'es')}catch(e){}
+ function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-'+l+']').forEach(function(el){el.textContent=el.getAttribute('data-'+l)});
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
+  try{localStorage.setItem('jbLang',l)}catch(e){}
+ }
+ document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.set)}});
+ setLang(lang);
+ window.jbLang=function(){return lang};
+ document.getElementById('yr').textContent=new Date().getFullYear();
+
+ function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2200)}
+
+ /* ---------- card: flip + tilt ---------- */
+ var card=document.getElementById('bcard'),front=card.querySelector('.front'),flipped=false;
+ function flip(){flipped=!flipped;card.classList.toggle('flipped',flipped);card.style.transform=''}
+ card.addEventListener('click',function(e){if(e.target.closest('a'))return;flip()});
+ card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+ var scene=card.parentElement;
+ if(matchMedia('(hover:hover)').matches){
+  scene.addEventListener('pointermove',function(e){
+   var r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transition='transform .15s';
+   card.style.transform='rotateY('+((flipped?180:0)+x*14)+'deg) rotateX('+(-y*10)+'deg)';
+   front.style.setProperty('--shine',(x*120)+'%');
+  });
+  scene.addEventListener('pointerleave',function(){card.style.transition='';card.style.transform=''});
+ }
+ setTimeout(function(){if(!flipped&&scrollY<50){flip();setTimeout(function(){if(flipped)flip()},2600)}},1800);
+
+ /* vCard */
+ document.getElementById('vcf').onclick=function(){
+  var v=['BEGIN:VCARD','VERSION:3.0','N:;Jimmy Buildings LLC;;;','FN:Jimmy Buildings LLC','ORG:Jimmy Buildings LLC','TITLE:Masonry & Block','TEL;TYPE=CELL,VOICE:+17867728899','EMAIL;TYPE=WORK:jb@jimmybuildings.com','URL:https://jimmybuildings.com','NOTE:Masonry & CMU block walls · South Florida','END:VCARD'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Jimmy-Buildings.vcf';document.body.appendChild(a);a.click();a.remove();
+  toast(lang==='es'?'Contacto descargado':'Contact downloaded');
+ };
+ document.getElementById('share').onclick=function(){
+  var d={title:'Jimmy Buildings LLC',text:lang==='es'?'Albañilería y muros de bloque · Sur de la Florida':'Masonry & block walls · South Florida',url:'https://jimmybuildings.com'};
+  if(navigator.share){navigator.share(d).catch(function(){})}
+  else{try{navigator.clipboard.writeText(d.url);toast(lang==='es'?'Enlace copiado':'Link copied')}catch(e){}}
+ };
+
+ /* ---------- chapters + reveal ---------- */
+ var links=[].slice.call(document.querySelectorAll('.rail a'));
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('[data-chap]').forEach(function(s){io.observe(s)});
+ var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*80+'ms';rv.observe(el)});
+ addEventListener('scroll',function(){document.body.classList.toggle('past-card',scrollY>innerHeight*.6)},{passive:true});
+
+ /* photo rail */
+ var ph=document.getElementById('photos');
+ document.querySelectorAll('.rail-ctl button').forEach(function(b){b.onclick=function(){ph.scrollBy({left:+b.dataset.dir*ph.clientWidth*.8,behavior:'smooth'})}});
+
+ /* videos */
+ document.querySelectorAll('.vid').forEach(function(box){
+  var v=box.querySelector('video');
+  box.querySelector('.play').onclick=function(){
+   document.querySelectorAll('.vid video').forEach(function(o){if(o!==v){o.pause();o.parentElement.classList.remove('playing')}});
+   v.controls=true;v.play();box.classList.add('playing');
+  };
+  v.addEventListener('ended',function(){box.classList.remove('playing');v.controls=false});
+ });
+
+ /* quote builder */
+ var chips=[].slice.call(document.querySelectorAll('#chips button'));
+ chips.forEach(function(c){c.onclick=function(){c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'))}});
+ function msg(){
+  var s=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.textContent}).join(', ');
+  var n=document.getElementById('q-name').value.trim(),c=document.getElementById('q-city').value.trim(),m=document.getElementById('q-msg').value.trim();
+  return lang==='es'
+   ?'Hola Jimmy Buildings, quiero una cotización.\nServicio: '+(s||'-')+(n?'\nNombre: '+n:'')+(c?'\nCiudad: '+c:'')+(m?'\nDetalles: '+m:'')
+   :'Hi Jimmy Buildings, I would like a quote.\nService: '+(s||'-')+(n?'\nName: '+n:'')+(c?'\nCity: '+c:'')+(m?'\nDetails: '+m:'');
+ }
+ document.getElementById('send-wa').onclick=function(){window.open('https://wa.me/17867728899?text='+encodeURIComponent(msg()),'_blank','noopener')};
+ document.getElementById('send-mail').onclick=function(){location.href='mailto:jb@jimmybuildings.com?subject='+encodeURIComponent(lang==='es'?'Cotización · Jimmy Buildings':'Quote request · Jimmy Buildings')+'&body='+encodeURIComponent(msg())};
+})();
+</script>
+
+<script type="module">
+import * as THREE from './assets/js/three.module.min.js';
+
+const canvas=document.getElementById('gl'),sec=document.getElementById('build');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){sec.classList.add('no-gl')}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#13203A');
+scene.fog=new THREE.Fog('#13203A',18,42);
+const cam=new THREE.PerspectiveCamera(36,1,.1,100);
+
+scene.add(new THREE.HemisphereLight('#dfe8ff','#1B2B4C',.9));
+const sun=new THREE.DirectionalLight('#fff3dc',2.2);
+sun.position.set(8,14,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40});sun.shadow.bias=-.0005;
+scene.add(sun);
+const rim=new THREE.DirectionalLight('#FBB53F',.7);rim.position.set(-8,4,-6);scene.add(rim);
+
+/* ground grid (blueprint) */
+const ground=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.MeshStandardMaterial({color:'#17264a',roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(40,80,'#2c4373','#22365f');grid.position.y=.002;scene.add(grid);
+
+/* house dimensions (metres). CMU 16x8x8 in ≈ 0.40 x 0.20 x 0.20 */
+const BL=.4,BH=.2,BD=.2,GAP=.012;
+const W=6.4,D=4.8,COURSES=14,SLAB=.18;
+const slab=new THREE.Mesh(new THREE.BoxGeometry(W+.8,SLAB,D+.8),new THREE.MeshStandardMaterial({color:'#9aa3ad',roughness:.95}));
+slab.castShadow=slab.receiveShadow=true;scene.add(slab);
+
+/* layout lines drawn on slab */
+const lineMat=new THREE.LineBasicMaterial({color:'#FBB53F',transparent:true,opacity:0});
+const pts=[[-W/2,-D/2],[W/2,-D/2],[W/2,D/2],[-W/2,D/2],[-W/2,-D/2]].map(p=>new THREE.Vector3(p[0],SLAB+.005,p[1]));
+const layout=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat);scene.add(layout);
+
+/* openings: [wall, from, to, courseFrom, courseTo] ; walls: 0 front(z+),1 back,2 left,3 right ; positions along wall from its start */
+const openings=[[0,1.2,2.2,0,10],[0,3.6,5.2,4,10],[2,1.6,3.2,4,10],[1,2.4,4.0,4,10],[3,1.6,2.8,4,10]];
+function inOpening(w,a,b,c){return openings.some(o=>o[0]===w&&c>=o[3]&&c<=o[4]&&b>o[1]+.01&&a<o[2]-.01)}
+
+const blocks=[];
+for(let c=0;c<COURSES;c++){
+ const y=SLAB+BH/2+c*BH;
+ const off=(c%2)?BL/2:0;
+ // front/back: full length
+ for(const w of [0,1]){
+  const z=(w===0?1:-1)*(D/2-BD/2);
+  let x=0;const segs=[];
+  if(off){segs.push(BL/2)}
+  while(x+(segs.reduce((s,v)=>s+v,0))<W-.001){ const used=segs.reduce((s,v)=>s+v,0); segs.push(Math.min(BL,W-used)); if(segs.reduce((s,v)=>s+v,0)>=W-.001)break;}
+  let cur=0;
+  for(const L of segs){const a=cur,b=cur+L;cur=b;if(L<.05||inOpening(w,a,b,c))continue;
+   const px=-W/2+(a+b)/2;blocks.push({x:w===0?px:-px,y,z,l:L,rot:0,c,w,s:w===0?a:W-b});}
+ }
+ // sides between front & back
+ const SL=D-2*BD;
+ for(const w of [2,3]){
+  const x=(w===2?-1:1)*(W/2-BD/2);
+  const segs=[];let used=0;
+  if(!off){segs.push(BL/2);used=BL/2}
+  while(used<SL-.001){const L=Math.min(BL,SL-used);segs.push(L);used+=L}
+  let cur=0;
+  for(const L of segs){const a=cur,b=cur+L;cur=b;if(L<.05||inOpening(w,a,b,c))continue;
+   const pz=-SL/2+(a+b)/2;blocks.push({x,y,z:w===2?pz:-pz,l:L,rot:1,c,w,s:a});}
+ }
+}
+/* order: course by course, each course walks around the house */
+blocks.sort((p,q)=>p.c-q.c||p.w-q.w||p.s-q.s);
+const N=blocks.length;
+const geo=new THREE.BoxGeometry(1,1,1);
+const mat=new THREE.MeshStandardMaterial({color:'#c4c7c9',roughness:.92,metalness:0});
+const inst=new THREE.InstancedMesh(geo,mat,N);inst.castShadow=inst.receiveShadow=true;
+inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+const col=new THREE.Color();
+blocks.forEach((b,i)=>{col.setHSL(.58,.04,.72+((i*7919)%13)/13*.1);inst.setColorAt(i,col)});
+scene.add(inst);
+
+/* lintels over openings + bond beam on top */
+const beamMat=new THREE.MeshStandardMaterial({color:'#8b929b',roughness:.85});
+const lintels=[];
+function wallBox(w,a,b,y,h){
+ const L=b-a,m=new THREE.Mesh(new THREE.BoxGeometry(w<2?L:BD,h,w<2?BD:L),beamMat);
+ if(w===0)m.position.set(-W/2+(a+b)/2,y,D/2-BD/2);
+ if(w===1)m.position.set(W/2-(a+b)/2,y,-D/2+BD/2);
+ if(w===2)m.position.set(-W/2+BD/2,y,-(D-2*BD)/2+(a+b)/2);
+ if(w===3)m.position.set(W/2-BD/2,y,(D-2*BD)/2-(a+b)/2);
+ m.castShadow=m.receiveShadow=true;m.scale.set(1,.001,1);m.visible=false;scene.add(m);return m;
+}
+openings.forEach(o=>lintels.push(wallBox(o[0],o[1]-.2,o[2]+.2,SLAB+BH*11+BH/2,BH)));
+const topY=SLAB+COURSES*BH+.12;
+const bond=[wallBox(0,0,W,topY,.24),wallBox(1,0,W,topY,.24),wallBox(2,0,D-2*BD,topY,.24),wallBox(3,0,D-2*BD,topY,.24)];
+
+/* hip roof */
+const roofH=1.5;
+const rg=new THREE.ConeGeometry(1,1,4,1,true);rg.rotateY(Math.PI/4);
+const roof=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:'#4a5260',roughness:.8,side:THREE.DoubleSide,flatShading:true}));
+roof.scale.set((W+.9)/Math.SQRT2,roofH,(D+.9)/Math.SQRT2);
+roof.castShadow=true;scene.add(roof);
+const fascia=new THREE.Mesh(new THREE.BoxGeometry(W+.9,.16,D+.9),new THREE.MeshStandardMaterial({color:'#FBB53F',roughness:.6}));
+fascia.castShadow=true;scene.add(fascia);
+
+/* scroll progress */
+let target=0,prog=-1,shown=-1;
+const nEl=document.getElementById('nblocks'),bar=document.getElementById('bar'),steps=[...document.querySelectorAll('.step')];
+function readScroll(){const r=sec.getBoundingClientRect();target=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+addEventListener('scroll',readScroll,{passive:true});
+
+const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),yAx=new THREE.Vector3(0,1,0),v=new THREE.Vector3(),s=new THREE.Vector3();
+const ease=t=>1-Math.pow(1-t,3);
+const seg=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
+function apply(p){
+ /* slab rises 0-.08, layout lines .05-.12 */
+ const sp=ease(seg(p,0,.08));
+ slab.position.y=SLAB/2-(1-sp)*.6;slab.scale.set(1,Math.max(.01,sp),1);
+ lineMat.opacity=seg(p,.05,.12)*(1-seg(p,.3,.45))*.9;
+ /* blocks .12-.66 */
+ const bp=seg(p,.12,.66)*N;
+ const laid=Math.min(N,Math.floor(bp));
+ for(let i=0;i<N;i++){
+  const b=blocks[i];let t=Math.min(1,Math.max(0,(bp-i)/6));
+  t=ease(t);
+  if(t<=0){s.set(0,0,0)}else{s.set(b.rot?BD-GAP:b.l-GAP,(BH-GAP)*t+.0001,b.rot?b.l-GAP:BD-GAP)}
+  v.set(b.x,b.y+(1-t)*.9,b.z);
+  q.setFromAxisAngle(yAx,(1-t)*.6*(i%2?1:-1));
+  m4.compose(v,q,s);inst.setMatrixAt(i,m4);
+ }
+ inst.instanceMatrix.needsUpdate=true;
+ /* lintels .66-.74, bond beam .7-.8 */
+ const lp=ease(seg(p,.66,.74));lintels.forEach(m=>{m.visible=lp>0;m.scale.y=Math.max(.001,lp)});
+ const bb=ease(seg(p,.7,.8));bond.forEach(m=>{m.visible=bb>0;m.scale.y=Math.max(.001,bb)});
+ /* roof .8-.95 */
+ const rp=ease(seg(p,.8,.95));
+ roof.visible=fascia.visible=rp>0;
+ const ry=topY+.12;
+ fascia.position.y=ry+.08+(1-rp)*3;fascia.scale.y=Math.max(.01,rp);
+ roof.position.y=ry+.16+roofH/2+(1-rp)*3.5;
+ roof.material.opacity=rp;roof.material.transparent=rp<1;
+ /* UI */
+ if(laid!==shown){shown=laid;nEl.textContent=laid.toLocaleString()}
+ bar.style.width=(p*100).toFixed(1)+'%';
+ let on=0;steps.forEach((st,i)=>{if(p>=+st.dataset.at)on=i});
+ steps.forEach((st,i)=>st.classList.toggle('on',i===on));
+}
+
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ renderer.setSize(w,h,false);cam.aspect=w/h;
+ if(w>900)cam.setViewOffset(w,h,-w*.17,0,w,h);else if(w>0)cam.setViewOffset(w,h,0,h*.04,w,h);
+ cam.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+
+let visible=true;
+new IntersectionObserver(e=>{visible=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
+const clock=new THREE.Clock();
+function frame(){
+ requestAnimationFrame(frame);
+ if(!visible)return;
+ const dt=Math.min(.05,clock.getDelta());
+ prog+=(target-prog)*Math.min(1,dt*6);
+ if(Math.abs(target-prog)<.0005)prog=target;
+ apply(prog);
+ /* camera: orbit + push-in */
+ const narrow=cam.aspect<.9;
+ const ang=-.75+prog*1.9+Math.sin(clock.elapsedTime*.25)*.04;
+ const rad=(narrow?31:17.5)-prog*(narrow?1.5:3);
+ const hgt=(narrow?12:10)-prog*4;
+ cam.position.set(Math.sin(ang)*rad,hgt,Math.cos(ang)*rad);
+ cam.lookAt(0,1.0+prog*.8,0);
+ renderer.render(scene,cam);
+}
+readScroll();prog=target;frame();
+}
+</script>
+</body>
+</html>
