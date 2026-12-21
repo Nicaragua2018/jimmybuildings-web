@@ -69,9 +69,9 @@ body.past-card .brand{opacity:1;transform:none}
 .card-zone{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative;z-index:2}
 /* cinematic photo reel behind the card */
 .reel{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--deep);pointer-events:none}
-.reel img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.5s ease;will-change:opacity,transform}
+.reel img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.5s ease}
 .reel img.on{opacity:1}
-.reel img.on,.reel img.out{animation:kb-a 7.5s linear both}
+.reel img.on,.reel img.out{animation:kb-a 7.5s linear both;will-change:opacity,transform}
 .reel img:nth-child(even).on,.reel img:nth-child(even).out{animation-name:kb-b}
 .reel:after{content:"";position:absolute;inset:0;background:
  radial-gradient(70% 60% at 50% 45%,rgba(19,32,58,.72),rgba(15,26,48,.86) 75%),
