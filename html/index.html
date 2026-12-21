@@ -50,10 +50,10 @@ body.past-card .brand{opacity:1;transform:none}
 .rail{position:fixed;right:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
 .rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--mute);font-size:12px;font-weight:600}
 .rail a span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap}
-.rail a:hover span,.rail a.on span{opacity:1;transform:none}
+.rail a:hover span{opacity:1;transform:none}
 .rail a i{width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);transition:.25s}
 .rail a.on i{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
-@media (max-width:760px){.rail{display:none}}
+@media (max-width:1100px){.rail{display:none}}
 
 /* 01 card */
 #card{min-height:100svh;display:grid;place-items:center;padding:90px 5vw 60px;position:relative;overflow:hidden}
@@ -84,6 +84,7 @@ body.past-card .brand{opacity:1;transform:none}
 .back .qr{width:clamp(80px,18vw,120px);text-align:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a6a45;font-weight:700}
 .back .qr img{width:100%;margin-bottom:4px}
 .card-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media (max-width:560px){.card-acts{display:grid;grid-template-columns:1fr 1fr;width:min(420px,90vw)}.card-acts a[href='#contact']{grid-column:1/-1;order:-1}.card-acts .btn{padding:.8em .6em;white-space:nowrap;font-size:15px}}
 .scroll-hint{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font-size:13px;margin-top:10px}
 .scroll-hint b{width:22px;height:36px;border:2px solid var(--mute);border-radius:12px;position:relative}
 .scroll-hint b:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:dot 1.6s infinite}
@@ -96,8 +97,10 @@ body.past-card .brand{opacity:1;transform:none}
 .build-ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:96px max(5vw,18px) 34px}
 .build-head h2{font-size:clamp(30px,5vw,56px);max-width:12ch;margin-top:12px}
 .steps{display:grid;gap:10px;max-width:420px}
-.step{background:rgba(15,26,48,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:3px solid transparent;border-radius:14px;padding:12px 16px;opacity:.45;transform:translateX(-6px);transition:.35s}
-.step.on{opacity:1;transform:none;border-left-color:var(--gold)}
+.step{display:none;background:rgba(15,26,48,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:12px 16px;animation:stepin .45s ease}
+@keyframes stepin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.skip{pointer-events:auto;display:inline-block;margin-top:10px;font-size:13px;color:var(--mute);text-decoration:underline}
+.step.on{display:block}
 .step b{display:block;font-size:15px}
 .step span{font-size:13.5px;color:var(--mute)}
 .meter{display:flex;align-items:end;justify-content:space-between;gap:20px}
@@ -107,10 +110,11 @@ body.past-card .brand{opacity:1;transform:none}
 .bar i{display:block;height:100%;width:0;background:var(--gold)}
 .gl-fallback{position:absolute;inset:0;background:center/cover url(assets/img/p7.webp);opacity:.35;display:none}
 .no-gl .gl-fallback{display:block}
-@media (max-width:760px){.steps{max-width:none}.step{display:none;padding:10px 14px}.step.on{display:block}.rail-ctl{justify-content:flex-start}}
+@media (max-width:760px){.steps{max-width:none}.step{padding:10px 14px}.rail-ctl{justify-content:flex-start}}
 
 /* sections */
-section.chap{padding:120px 0}
+section.chap{padding:100px 0}
+#work{padding-bottom:70px!important}
 .chap-head{display:flex;flex-direction:column;gap:14px;margin-bottom:46px;max-width:720px}
 .chap-head h2{font-size:clamp(32px,5vw,54px)}
 .chap-head p{color:var(--mute);font-size:18px}
@@ -119,7 +123,9 @@ section.chap{padding:120px 0}
 
 /* 03 services */
 #services{background:linear-gradient(var(--navy),var(--navy2))}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1050px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
 .svc article{position:relative;padding:26px 24px 24px;border:1px solid var(--line);border-radius:var(--r);background:rgba(15,26,48,.5);overflow:hidden;transition:.3s}
 .svc article:hover{border-color:rgba(251,181,63,.55);transform:translateY(-4px)}
 .svc .n{position:absolute;right:18px;top:12px;font:800 48px Bitter;color:rgba(251,181,63,.12)}
@@ -144,14 +150,13 @@ section.chap{padding:120px 0}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .vid{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:9/16;border:1px solid var(--line)}
 .vid video{width:100%;height:100%;object-fit:cover}
-.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 50%,rgba(10,17,32,.85));border:0;color:#fff}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,17,32,.25);border:0;color:#fff}
 .vid .play i{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.25s}
 .vid .play i:after{content:"";border-left:18px solid var(--deep);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .vid:hover .play i{transform:scale(1.08)}
 .vid.playing .play{opacity:0}
-.vid .cap{position:absolute;left:14px;right:14px;bottom:14px;pointer-events:none}
-.vid .cap b{display:block;font-family:Bitter;font-size:19px;margin-top:6px}
-.vid.playing .cap{opacity:0;transition:.3s}
+.vid-wrap .cap{padding:12px 4px 0}
+.vid-wrap .cap b{display:block;font-family:Bitter;font-size:19px;margin-top:6px}
 .ai-note{margin-top:16px;font-size:13.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}
 .ai-note:before{content:"i";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font:700 11px Inter}
 
@@ -177,7 +182,8 @@ section.chap{padding:120px 0}
 .quote .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 footer{background:#0b1426;padding:34px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
-footer img{width:34px;vertical-align:middle;margin-right:8px}
+footer img{display:inline-block;width:34px;vertical-align:middle;margin-right:8px}
+footer{padding-bottom:90px}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.35);transform:scale(0);transition:transform .3s}
 body.past-card .wa-float{transform:scale(1)}
 .wa-float svg{width:28px;height:28px}
@@ -240,7 +246,8 @@ body.past-card .wa-float{transform:scale(1)}
    </div>
   </div>
   <div class="card-acts">
-   <button class="btn solid" id="vcf"><svg><use href="#i-save"/></svg><span data-es="Guardar contacto" data-en="Save contact">Guardar contacto</span></button>
+   <button class="btn" id="vcf"><svg><use href="#i-save"/></svg><span data-es="Guardar contacto" data-en="Save contact">Guardar contacto</span></button>
+   <a class="btn solid" href="#contact"><span data-es="Pedir cotización" data-en="Get a quote">Pedir cotización</span></a>
    <a class="btn" href="tel:+17867728899"><svg><use href="#i-phone"/></svg><span data-es="Llamar" data-en="Call">Llamar</span></a>
    <a class="btn" href="https://wa.me/17867728899" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
    <button class="btn" id="share"><span data-es="Compartir tarjeta" data-en="Share card">Compartir tarjeta</span></button>
@@ -264,8 +271,9 @@ body.past-card .wa-float{transform:scale(1)}
      <div class="step" data-at="0"><b data-es="1 · La base" data-en="1 · The base">1 · La base</b><span data-es="Losa y trazado listos: el muro empieza derecho desde la primera hilada." data-en="Slab and layout ready: the wall starts straight from the first course.">Losa y trazado listos: el muro empieza derecho desde la primera hilada.</span></div>
      <div class="step" data-at=".12"><b data-es="2 · Muros de bloque CMU" data-en="2 · CMU block walls">2 · Muros de bloque CMU</b><span data-es="Hilada por hilada, con traslape y vanos para puertas y ventanas." data-en="Course by course, running bond, openings for doors and windows.">Hilada por hilada, con traslape y vanos para puertas y ventanas.</span></div>
      <div class="step" data-at=".66"><b data-es="3 · Dinteles y viga de amarre" data-en="3 · Lintels & bond beam">3 · Dinteles y viga de amarre</b><span data-es="Celdas rellenas y amarre listos para inspección." data-en="Grouted cells and tie beam, ready for inspection.">Celdas rellenas y amarre listos para inspección.</span></div>
-     <div class="step" data-at=".8"><b data-es="4 · Lista para el techo" data-en="4 · Ready for the roof">4 · Lista para el techo</b><span data-es="Entregamos la estructura al siguiente oficio, a tiempo." data-en="We hand the structure to the next trade, on schedule.">Entregamos la estructura al siguiente oficio, a tiempo.</span></div>
+     <div class="step" data-at=".8"><b data-es="4 · Lista para el siguiente oficio" data-en="4 · Ready for the next trade">4 · Lista para el siguiente oficio</b><span data-es="Entregamos la estructura al siguiente oficio, a tiempo." data-en="We hand the structure to the next trade, on schedule.">Entregamos la estructura al siguiente oficio, a tiempo.</span></div>
     </div>
+    <a class="skip" href="#services" data-es="Saltar animación ↓" data-en="Skip animation ↓">Saltar animación ↓</a>
     <div class="meter" style="margin-top:18px">
      <div class="count"><span id="nblocks">0</span><small data-es="bloques colocados" data-en="blocks laid">bloques colocados</small></div>
      <div class="bar"><i id="bar"></i></div>
@@ -324,9 +332,9 @@ body.past-card .wa-float{transform:scale(1)}
    <p data-es="Recorridos que muestran cómo avanza una obra de bloque, de principio a fin." data-en="Walkthroughs showing how a block project moves from start to finish.">Recorridos que muestran cómo avanza una obra de bloque, de principio a fin.</p>
   </div>
   <div class="vids">
-   <div class="vid reveal"><video src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button><div class="cap"><span class="tag" data-es="Nuestra marca" data-en="Our brand">Nuestra marca</span><b data-es="Construido bloque a bloque" data-en="Built block by block">Construido bloque a bloque</b></div></div>
-   <div class="vid reveal"><video src="assets/video/ampliacion.mp4" poster="assets/img/ampliacion-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Ampliación de bloque" data-en="Block addition">Ampliación de bloque</b></div></div>
-   <div class="vid reveal"><video src="assets/video/casa-nueva.mp4" poster="assets/img/casa-nueva-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Casa nueva de bloque" data-en="New block home">Casa nueva de bloque</b></div></div>
+   <div class="vid-wrap reveal"><div class="vid"><video src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button></div><div class="cap"><span class="tag" data-es="Nuestra marca" data-en="Our brand">Nuestra marca</span><b data-es="Construido bloque a bloque" data-en="Built block by block">Construido bloque a bloque</b></div></div>
+   <div class="vid-wrap reveal"><div class="vid"><video src="assets/video/ampliacion.mp4" poster="assets/img/ampliacion-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button></div><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Ampliación de bloque" data-en="Block addition">Ampliación de bloque</b></div></div>
+   <div class="vid-wrap reveal"><div class="vid"><video src="assets/video/casa-nueva.mp4" poster="assets/img/casa-nueva-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button></div><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Casa nueva de bloque" data-en="New block home">Casa nueva de bloque</b></div></div>
   </div>
   <p class="ai-note reveal" data-es="Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el proceso; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real." data-en="The addition and new-home walkthroughs are illustrative demos made with AI to show the process; they are not footage of real projects. The photos in the previous chapter are from real job sites.">Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el proceso; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real.</p>
  </div>
@@ -508,7 +516,7 @@ const layout=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMa
 
 /* openings: [wall, from, to, courseFrom, courseTo] ; walls: 0 front(z+),1 back,2 left,3 right ; positions along wall from its start */
 const openings=[[0,1.2,2.2,0,10],[0,3.6,5.2,4,10],[2,1.6,3.2,4,10],[1,2.4,4.0,4,10],[3,1.6,2.8,4,10]];
-function inOpening(w,a,b,c){return openings.some(o=>o[0]===w&&c>=o[3]&&c<=o[4]&&b>o[1]+.01&&a<o[2]-.01)}
+function pieces(w,a,b,c){let out=[[a,b]];for(const o of openings){if(o[0]!==w||c<o[3]||c>o[4])continue;const n=[];for(const [p,q] of out){if(q<=o[1]||p>=o[2]){n.push([p,q]);continue}if(o[1]-p>.05)n.push([p,o[1]]);if(q-o[2]>.05)n.push([o[2],q])}out=n}return out}
 
 const blocks=[];
 for(let c=0;c<COURSES;c++){
@@ -521,8 +529,8 @@ for(let c=0;c<COURSES;c++){
   if(off){segs.push(BL/2)}
   while(x+(segs.reduce((s,v)=>s+v,0))<W-.001){ const used=segs.reduce((s,v)=>s+v,0); segs.push(Math.min(BL,W-used)); if(segs.reduce((s,v)=>s+v,0)>=W-.001)break;}
   let cur=0;
-  for(const L of segs){const a=cur,b=cur+L;cur=b;if(L<.05||inOpening(w,a,b,c))continue;
-   const px=-W/2+(a+b)/2;blocks.push({x:w===0?px:-px,y,z,l:L,rot:0,c,w,s:w===0?a:W-b});}
+  for(const L of segs){const a0=cur,b0=cur+L;cur=b0;if(L<.05)continue;for(const [a,b] of pieces(w,a0,b0,c)){
+   const px=-W/2+(a+b)/2;blocks.push({x:w===0?px:-px,y,z,l:b-a,rot:0,c,w,s:w===0?a:W-b});}}
  }
  // sides between front & back
  const SL=D-2*BD;
@@ -532,8 +540,8 @@ for(let c=0;c<COURSES;c++){
   if(!off){segs.push(BL/2);used=BL/2}
   while(used<SL-.001){const L=Math.min(BL,SL-used);segs.push(L);used+=L}
   let cur=0;
-  for(const L of segs){const a=cur,b=cur+L;cur=b;if(L<.05||inOpening(w,a,b,c))continue;
-   const pz=-SL/2+(a+b)/2;blocks.push({x,y,z:w===2?pz:-pz,l:L,rot:1,c,w,s:a});}
+  for(const L of segs){const a0=cur,b0=cur+L;cur=b0;if(L<.05)continue;for(const [a,b] of pieces(w,a0,b0,c)){
+   const pz=-SL/2+(a+b)/2;blocks.push({x,y,z:w===2?pz:-pz,l:b-a,rot:1,c,w,s:a});}}
  }
 }
 /* order: course by course, each course walks around the house */
@@ -567,9 +575,9 @@ const roofH=1.5;
 const rg=new THREE.ConeGeometry(1,1,4,1,true);rg.rotateY(Math.PI/4);
 const roof=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:'#4a5260',roughness:.8,side:THREE.DoubleSide,flatShading:true}));
 roof.scale.set((W+.9)/Math.SQRT2,roofH,(D+.9)/Math.SQRT2);
-roof.castShadow=true;scene.add(roof);
-const fascia=new THREE.Mesh(new THREE.BoxGeometry(W+.9,.16,D+.9),new THREE.MeshStandardMaterial({color:'#FBB53F',roughness:.6}));
-fascia.castShadow=true;scene.add(fascia);
+roof.castShadow=false;scene.add(roof);
+const fascia=new THREE.Mesh(new THREE.BoxGeometry(W+.9,.16,D+.9),new THREE.MeshStandardMaterial({color:'#FBB53F',roughness:.6,transparent:true,opacity:.45,depthWrite:false}));
+fascia.castShadow=false;scene.add(fascia);
 
 /* scroll progress */
 let target=0,prog=-1,shown=-1;
@@ -606,7 +614,7 @@ function apply(p){
  const ry=topY+.12;
  fascia.position.y=ry+.08+(1-rp)*3;fascia.scale.y=Math.max(.01,rp);
  roof.position.y=ry+.16+roofH/2+(1-rp)*3.5;
- roof.material.opacity=rp;roof.material.transparent=rp<1;
+ roof.material.opacity=.38*rp;roof.material.transparent=true;roof.material.depthWrite=false;
  /* UI */
  if(laid!==shown){shown=laid;nEl.textContent=laid.toLocaleString()}
  bar.style.width=(p*100).toFixed(1)+'%';
@@ -617,7 +625,7 @@ function apply(p){
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight;
  renderer.setSize(w,h,false);cam.aspect=w/h;
- if(w>900)cam.setViewOffset(w,h,-w*.17,0,w,h);else if(w>0)cam.setViewOffset(w,h,0,h*.04,w,h);
+ if(w>760)cam.setViewOffset(w,h,-w*.2,0,w,h);else if(w>0)cam.setViewOffset(w,h,0,h*.04,w,h);
  cam.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
