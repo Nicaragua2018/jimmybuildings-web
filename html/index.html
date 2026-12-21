@@ -47,12 +47,17 @@ body.past-card .brand{opacity:1;transform:none}
 .lang button[aria-pressed=true]{background:var(--gold);color:var(--deep)}
 
 /* chapter rail */
-.rail{position:fixed;right:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
-.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--mute);font-size:12px;font-weight:600}
-.rail a span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap}
-.rail a:hover span{opacity:1;transform:none}
-.rail a i{width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);transition:.25s}
-.rail a.on i{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+.rail{position:fixed;right:max(1.6vw,10px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;padding:10px 6px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:12px;color:#fff;font-size:13px;font-weight:600}
+.rail a span{opacity:0;transform:translateX(8px);transition:.2s;white-space:nowrap;background:rgba(15,26,48,.9);border:1px solid var(--line);padding:5px 10px;border-radius:8px;pointer-events:none}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a i{--s:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(15,26,48,.78);backdrop-filter:blur(6px);border:1.5px solid rgba(201,211,230,.35);transform:scale(var(--s));transform-origin:right center;transition:transform .12s ease-out,background .2s,border-color .2s;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.rail a i svg{width:18px;height:18px;color:var(--mute);transition:color .2s}
+.rail a:hover i,.rail a:focus-visible i{border-color:var(--gold)}
+.rail a:hover i svg{color:var(--gold)}
+.rail a.on i{background:var(--gold);border-color:var(--gold)}
+.rail a.on i svg{color:var(--deep)}
+@media (hover:none){.rail a i{--s:1!important}}
 @media (max-width:1100px){.rail{display:none}}
 
 /* 01 card */
@@ -200,6 +205,12 @@ body.past-card .wa-float{transform:scale(1)}
  <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.7C29 8.7 23 3 16 3zm7.4 18c-.3.9-1.8 1.7-2.5 1.8-.6.1-1.5.1-2.4-.2-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6.3.7 1 2.4 1.1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.2.8-.1.2-.3.9-1.1 1.2-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.4.1.3.1.9-.2 1.8z"/></symbol>
  <symbol id="i-save" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h10.3a6 6 0 0 1-.3-2c0-1.4.5-2.8 1.3-3.8-1.2-.1-2.3-.2-3.3-.2zm7 1v-3h-2v3h-3v2h3v3h2v-3h3v-2z"/></symbol>
  <symbol id="i-block" viewBox="0 0 40 40"><rect x="2" y="8" width="16" height="10" rx="1" fill="#FBB53F"/><rect x="21" y="8" width="17" height="10" rx="1" fill="#FBB53F" opacity=".6"/><rect x="2" y="21" width="8" height="10" rx="1" fill="#FBB53F" opacity=".6"/><rect x="13" y="21" width="17" height="10" rx="1" fill="#FBB53F"/><rect x="33" y="21" width="5" height="10" rx="1" fill="#FBB53F" opacity=".6"/></symbol>
+ <symbol id="n-card" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 6h18v12H3zM7 10h4M7 14h6M15.5 10.5a1.5 1.5 0 1 0 0 .01"/></symbol>
+ <symbol id="n-build" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 19h18M4 15h7v4H4zM13 15h7v4h-7zM8 11h8v4H8zM3 11h5M16 11h5M5 7h7v4H5zM14 7h5v4"/></symbol>
+ <symbol id="n-tools" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 7l4-4 4 4-4 4M15 9L5 19l-2-2 10-10"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 4l6 6"/></symbol>
+ <symbol id="n-photo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="n-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9l5 3-5 3z"/></symbol>
+ <symbol id="n-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></symbol>
 </svg>
 
 <header class="top">
@@ -208,12 +219,12 @@ body.past-card .wa-float{transform:scale(1)}
 </header>
 
 <nav class="rail" aria-label="Chapters">
- <a href="#card"><span data-es="Tarjeta" data-en="Card">Tarjeta</span><i></i></a>
- <a href="#build"><span data-es="Cómo construimos" data-en="How we build">Cómo construimos</span><i></i></a>
- <a href="#services"><span data-es="Servicios" data-en="Services">Servicios</span><i></i></a>
- <a href="#work"><span data-es="Obra real" data-en="Real work">Obra real</span><i></i></a>
- <a href="#vision"><span data-es="Tu proyecto" data-en="Your project">Tu proyecto</span><i></i></a>
- <a href="#contact"><span data-es="Contacto" data-en="Contact">Contacto</span><i></i></a>
+ <a href="#card"><span data-es="Tarjeta" data-en="Card">Tarjeta</span><i><svg aria-hidden="true"><use href="#n-card"/></svg></i></a>
+ <a href="#build"><span data-es="Cómo construimos" data-en="How we build">Cómo construimos</span><i><svg aria-hidden="true"><use href="#n-build"/></svg></i></a>
+ <a href="#services"><span data-es="Servicios" data-en="Services">Servicios</span><i><svg aria-hidden="true"><use href="#n-tools"/></svg></i></a>
+ <a href="#work"><span data-es="Obra real" data-en="Real work">Obra real</span><i><svg aria-hidden="true"><use href="#n-photo"/></svg></i></a>
+ <a href="#vision"><span data-es="Tu proyecto" data-en="Your project">Tu proyecto</span><i><svg aria-hidden="true"><use href="#n-play"/></svg></i></a>
+ <a href="#contact"><span data-es="Contacto" data-en="Contact">Contacto</span><i><svg aria-hidden="true"><use href="#n-chat"/></svg></i></a>
 </nav>
 
 <main>
@@ -445,6 +456,17 @@ body.past-card .wa-float{transform:scale(1)}
  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*80+'ms';rv.observe(el)});
  addEventListener('scroll',function(){document.body.classList.toggle('past-card',scrollY>innerHeight*.6)},{passive:true});
 
+ /* rail: icons grow as the cursor approaches */
+ var rail=document.querySelector('.rail'),ris=[].slice.call(rail.querySelectorAll('a i'));
+ if(matchMedia('(hover:hover)').matches){
+  addEventListener('pointermove',function(e){
+   var r=rail.getBoundingClientRect();
+   if(e.clientX<r.left-140||e.clientY<r.top-80||e.clientY>r.bottom+80){ris.forEach(function(i){i.style.setProperty('--s',1)});return}
+   ris.forEach(function(i){var b=i.getBoundingClientRect(),cy=b.top+b.height/2,cx=b.left+b.width/2,d=Math.hypot(e.clientX-cx,e.clientY-cy);i.style.setProperty('--s',(1+0.55*Math.max(0,1-d/120)).toFixed(3))});
+  },{passive:true});
+  document.addEventListener('pointerleave',function(){ris.forEach(function(i){i.style.setProperty('--s',1)})});
+ }
+
  /* photo rail */
  var ph=document.getElementById('photos');
  document.querySelectorAll('.rail-ctl button').forEach(function(b){b.onclick=function(){ph.scrollBy({left:+b.dataset.dir*ph.clientWidth*.8,behavior:'smooth'})}});
@@ -590,8 +612,8 @@ const ease=t=>1-Math.pow(1-t,3);
 const seg=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
 function apply(p){
  /* slab rises 0-.08, layout lines .05-.12 */
- const sp=ease(seg(p,0,.08));
- slab.position.y=SLAB/2-(1-sp)*.6;slab.scale.set(1,Math.max(.01,sp),1);
+ const sp=.55+.45*ease(seg(p,0,.08));
+ slab.position.y=SLAB/2*sp;slab.scale.set(1,Math.max(.01,sp),1);
  lineMat.opacity=seg(p,.05,.12)*(1-seg(p,.3,.45))*.9;
  /* blocks .12-.66 */
  const bp=seg(p,.12,.66)*N;
