@@ -98,6 +98,11 @@ body.past-card .brand{opacity:1;transform:none}
 .back:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--gold)}
 .back h2{font-size:clamp(18px,3.4vw,26px)}
 .back .role{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a45;font-weight:700;margin-bottom:10px}
+.back .who{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.back .who .role{margin-bottom:0}
+.back .jimmy{width:clamp(52px,12vw,84px);aspect-ratio:1;flex:none;border-radius:50%;object-fit:cover;object-position:30% 38%;border:3px solid var(--gold);box-shadow:0 6px 14px -6px rgba(0,0,0,.45)}
+@media (max-width:560px){.back .who{gap:8px}.back .jimmy{width:42px;border-width:2px}.back .who .role{font-size:10px;letter-spacing:.08em}.back ul{gap:2px}}
+@media (max-width:400px){.back li:last-child{display:none}}
 .back ul{list-style:none;display:grid;gap:6px;font-size:clamp(13px,2.2vw,16px);font-weight:600}
 .back li a{color:var(--navy);display:flex;align-items:center;gap:8px}
 .back li svg{width:16px;height:16px;flex:none;color:#b07a12}
@@ -269,8 +274,13 @@ body.past-card .wa-float{transform:scale(1)}
     </div>
     <div class="face back">
      <div>
-      <h2>Jimmy Buildings LLC</h2>
-      <div class="role" data-es="Albañilería · Bloque CMU" data-en="Masonry · CMU block">Albañilería · Bloque CMU</div>
+      <div class="who">
+       <img class="jimmy" src="assets/img/selfie.webp" alt="Jimmy" loading="lazy" decoding="async">
+       <div>
+        <h2>Jimmy Buildings LLC</h2>
+        <div class="role" data-es="Albañilería · Bloque CMU" data-en="Masonry · CMU block">Albañilería · Bloque CMU</div>
+       </div>
+      </div>
       <ul>
        <li><a href="tel:+17867728899"><svg><use href="#i-phone"/></svg>(786) 772-8899</a></li>
        <li><a href="mailto:jb@jimmybuildings.com"><svg><use href="#i-mail"/></svg>jb@jimmybuildings.com</a></li>
