@@ -65,8 +65,23 @@ body.past-card .brand{opacity:1;transform:none}
 #card:before{content:"";position:absolute;inset:0;background:
  radial-gradient(60% 50% at 50% 45%,rgba(251,181,63,.12),transparent 70%),
  repeating-linear-gradient(0deg,transparent 0 39px,rgba(201,211,230,.05) 39px 40px),
- repeating-linear-gradient(90deg,transparent 0 79px,rgba(201,211,230,.05) 79px 80px);pointer-events:none}
-.card-zone{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+ repeating-linear-gradient(90deg,transparent 0 79px,rgba(201,211,230,.05) 79px 80px);pointer-events:none;z-index:1}
+.card-zone{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative;z-index:2}
+/* cinematic photo reel behind the card */
+.reel{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--deep);pointer-events:none}
+.reel img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.5s ease;will-change:opacity,transform}
+.reel img.on{opacity:1}
+.reel img.on,.reel img.out{animation:kb-a 7.5s linear both}
+.reel img:nth-child(even).on,.reel img:nth-child(even).out{animation-name:kb-b}
+.reel:after{content:"";position:absolute;inset:0;background:
+ radial-gradient(70% 60% at 50% 45%,rgba(19,32,58,.72),rgba(15,26,48,.86) 75%),
+ linear-gradient(rgba(15,26,48,.35),transparent 30%,transparent 60%,rgba(19,32,58,.95))}
+@keyframes kb-a{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+@keyframes kb-b{from{transform:scale(1.12) translate(2%,1%)}to{transform:scale(1) translate(0,0)}}
+@media (max-width:560px){
+ @keyframes kb-a{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-1%)}}
+ @keyframes kb-b{from{transform:scale(1.06) translate(1%,1%)}to{transform:scale(1)}}
+}
 .scene{width:min(560px,90vw);aspect-ratio:1.75;perspective:1400px}
 .bcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .bcard.flipped{transform:rotateY(180deg)}
@@ -230,6 +245,17 @@ body.past-card .wa-float{transform:scale(1)}
 <main>
 <!-- 01 · The business card -->
 <section id="card" data-chap>
+ <div class="reel" aria-hidden="true">
+  <img class="on" src="assets/img/hero.webp" alt="" fetchpriority="high">
+  <img data-src="assets/img/p3.webp" alt="">
+  <img data-src="assets/img/p1.webp" alt="">
+  <img data-src="assets/img/selfie.webp" alt="">
+  <img data-src="assets/img/p2.webp" alt="">
+  <img data-src="assets/img/p4.webp" alt="">
+  <img data-src="assets/img/p5.webp" alt="">
+  <img data-src="assets/img/p6.webp" alt="">
+  <img data-src="assets/img/p7.webp" alt="">
+ </div>
  <div class="card-zone">
   <div class="scene">
    <div class="bcard" id="bcard" role="button" tabindex="0" aria-label="Flip card / Voltear tarjeta">
@@ -434,6 +460,25 @@ body.past-card .wa-float{transform:scale(1)}
   });
   scene.addEventListener('pointerleave',function(){card.style.transition='';card.style.transform=''});
  }
+ /* ---------- card: cinematic photo reel ---------- */
+ (function startReel(){
+  var imgs=[].slice.call(document.querySelectorAll('.reel img'));
+  if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function load(){imgs.forEach(function(im){if(im.dataset.src){im.decoding='async';im.src=im.dataset.src;im.removeAttribute('data-src')}})}
+  if(document.readyState==='complete')load();else addEventListener('load',load);
+  var cur=0;
+  setInterval(function(){
+   if(document.hidden)return;
+   for(var k=1;k<imgs.length;k++){
+    var n=(cur+k)%imgs.length,im=imgs[n];
+    if(im.complete&&im.naturalWidth){
+     imgs.forEach(function(x){x.classList.remove('out')});
+     imgs[cur].classList.replace('on','out');im.classList.add('on');cur=n;return
+    }
+   }
+  },6000);
+ })();
+
  setTimeout(function(){if(!flipped&&scrollY<50){flip();setTimeout(function(){if(flipped)flip()},2600)}},1800);
 
  /* vCard */
