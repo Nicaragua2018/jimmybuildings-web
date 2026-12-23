@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jimmy Buildings LLC · Masonry & Block · South Florida</title>
 <meta name="claude:search" content="Bilingual one-page website for a masonry contractor, told as an interactive story. It opens as a flippable virtual business card, then a 3D block house builds itself as you scroll, followed by services, real jobsite photos, walkthrough videos and a quote builder. Navy and gold, like a company landing page or digital business card.">
-<meta name="description" content="Jimmy Buildings LLC — CMU block walls, infill, lintels and cell fills for general contractors in South Florida. Hablamos español. (786) 772-8899.">
+<meta name="description" content="Jimmy Buildings LLC — CMU block walls, infill, lintels and cell fills in South Florida. Hablamos español. (786) 772-8899.">
 <meta name="theme-color" content="#13203A">
 <meta property="og:title" content="Jimmy Buildings LLC">
 <meta property="og:description" content="Masonry & block walls built right, on schedule. South Florida.">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"GeneralContractor","name":"Jimmy Buildings LLC","url":"https://jimmybuildings.com","logo":"https://jimmybuildings.com/assets/img/logo.png","telephone":"+1-786-772-8899","email":"jb@jimmybuildings.com","areaServed":"South Florida","knowsLanguage":["en","es"],"description":"Masonry crew: CMU block walls, infill and openings, lintels and cell fills."}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Jimmy Buildings LLC","url":"https://jimmybuildings.com","logo":"https://jimmybuildings.com/assets/img/logo.png","telephone":"+1-786-772-8899","email":"jb@jimmybuildings.com","areaServed":"South Florida","knowsLanguage":["en","es"],"description":"Masonry crew: CMU block walls, infill and openings, lintels and cell fills."}
 </script>
 <style>
 :root{--deep:#0f1a30;--navy:#13203A;--navy2:#1B2B4C;--gold:#FBB53F;--gold2:#ffd27f;--mute:#C9D3E6;--line:rgba(201,211,230,.14);--r:18px}
@@ -41,6 +41,8 @@ img,video{display:block;max-width:100%}
 .top>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;opacity:0;transform:translateY(-6px);transition:.35s}
 body.past-card .brand{opacity:1;transform:none}
+.top{transition:background .3s}
+body.past-card .top{background:rgba(19,32,58,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .brand img{width:36px;height:36px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(15,26,48,.6);backdrop-filter:blur(6px)}
 .lang button{border:0;background:none;color:var(--mute);padding:6px 12px;font-size:13px;font-weight:700}
@@ -109,14 +111,18 @@ body.past-card .brand{opacity:1;transform:none}
 .back .qr{width:clamp(80px,18vw,120px);text-align:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a6a45;font-weight:700}
 .back .qr img{width:100%;margin-bottom:4px}
 .card-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-@media (max-width:560px){.card-acts{display:grid;grid-template-columns:1fr 1fr;width:min(420px,90vw)}.card-acts a[href='#contact']{grid-column:1/-1;order:-1}.card-acts .btn{padding:.8em .6em;white-space:nowrap;font-size:15px}}
+@media (max-width:560px){.card-acts{display:grid;grid-template-columns:1fr 1fr;width:min(420px,90vw)}.card-acts a[href='#contact']{grid-column:1/-1}.card-acts .btn{padding:.8em .6em;white-space:nowrap;font-size:15px}}
+.card-links{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin-top:-6px}
+.card-links button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mute);padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.card-links button:hover{color:var(--gold)}
+.card-links svg{width:16px;height:16px}
 .scroll-hint{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font-size:13px;margin-top:10px}
 .scroll-hint b{width:22px;height:36px;border:2px solid var(--mute);border-radius:12px;position:relative}
 .scroll-hint b:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:dot 1.6s infinite}
 @keyframes dot{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 
 /* 02 build */
-#build{height:420vh;position:relative}
+#build{height:260vh;position:relative}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%}
 .build-ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:96px max(5vw,18px) 34px}
@@ -124,7 +130,7 @@ body.past-card .brand{opacity:1;transform:none}
 .steps{display:grid;gap:10px;max-width:420px}
 .step{display:none;background:rgba(15,26,48,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:12px 16px;animation:stepin .45s ease}
 @keyframes stepin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.skip{pointer-events:auto;display:inline-block;margin-top:10px;font-size:13px;color:var(--mute);text-decoration:underline}
+.skip{pointer-events:auto;margin-top:12px;font-size:14px;padding:.55em 1.1em;min-height:44px;background:rgba(15,26,48,.7);backdrop-filter:blur(6px)}
 .step.on{display:block}
 .step b{display:block;font-size:15px}
 .step span{font-size:13.5px;color:var(--mute)}
@@ -143,7 +149,7 @@ section.chap{padding:100px 0}
 .chap-head{display:flex;flex-direction:column;gap:14px;margin-bottom:46px;max-width:720px}
 .chap-head h2{font-size:clamp(32px,5vw,54px)}
 .chap-head p{color:var(--mute);font-size:18px}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease-out,transform .5s ease-out}
 .reveal.in{opacity:1;transform:none}
 
 /* 03 services */
@@ -157,8 +163,6 @@ section.chap{padding:100px 0}
 .svc svg{width:46px;height:46px;margin-bottom:16px}
 .svc h3{font-size:21px;margin-bottom:8px}
 .svc p{color:var(--mute);font-size:15.5px}
-.for{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
-.for span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute)}
 
 /* 04 work */
 #work{background:var(--navy2)}
@@ -179,7 +183,7 @@ section.chap{padding:100px 0}
 .vid .play i{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.25s}
 .vid .play i:after{content:"";border-left:18px solid var(--deep);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .vid:hover .play i{transform:scale(1.08)}
-.vid.playing .play{opacity:0}
+.vid.playing .play{opacity:0;pointer-events:none}
 .vid-wrap .cap{padding:12px 4px 0}
 .vid-wrap .cap b{display:block;font-family:Bitter;font-size:19px;margin-top:6px}
 .ai-note{margin-top:16px;font-size:13.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}
@@ -204,7 +208,12 @@ section.chap{padding:100px 0}
 .quote label{display:block;font-size:13px;color:var(--mute);margin:10px 0 6px}
 .quote input,.quote textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:#fff;font:inherit;font-size:15px}
 .quote textarea{min-height:90px;resize:vertical}
-.quote .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.quote .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:18px}
+.quote .acts .btn.solid{flex:1 1 220px;min-height:50px}
+.quote .qlabel{display:block;font-size:13px;color:var(--mute);margin:4px 0 8px;font-weight:600}
+.mail-link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mute);min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.mail-link:hover{color:var(--gold)}.mail-link svg{width:16px;height:16px}
+.chips button{min-height:44px}
 footer{background:#0b1426;padding:34px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
 footer img{display:inline-block;width:34px;vertical-align:middle;margin-right:8px}
@@ -212,6 +221,17 @@ footer{padding-bottom:90px}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.35);transform:scale(0);transition:transform .3s}
 body.past-card .wa-float{transform:scale(1)}
 .wa-float svg{width:28px;height:28px}
+.mbar{display:none}
+@media (max-width:860px){
+ .wa-float{display:none}
+ .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,26,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+ body.past-card .mbar{transform:none;visibility:visible}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:12px;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;font-size:15px}
+ .mbar a.go{background:var(--gold);color:var(--deep)}
+ .mbar svg{width:18px;height:18px}
+ .toast{bottom:90px}
+ .build-ui{padding-bottom:90px}
+}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--gold);color:var(--deep);padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;z-index:70;transition:.3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -240,10 +260,10 @@ body.past-card .wa-float{transform:scale(1)}
 
 <nav class="rail" aria-label="Chapters">
  <a href="#card"><span data-es="Tarjeta" data-en="Card">Tarjeta</span><i><svg aria-hidden="true"><use href="#n-card"/></svg></i></a>
- <a href="#build"><span data-es="Cómo construimos" data-en="How we build">Cómo construimos</span><i><svg aria-hidden="true"><use href="#n-build"/></svg></i></a>
+ <a href="#build"><span data-es="Lo que levantamos" data-en="What we build">Lo que levantamos</span><i><svg aria-hidden="true"><use href="#n-build"/></svg></i></a>
  <a href="#services"><span data-es="Servicios" data-en="Services">Servicios</span><i><svg aria-hidden="true"><use href="#n-tools"/></svg></i></a>
  <a href="#work"><span data-es="Obra real" data-en="Real work">Obra real</span><i><svg aria-hidden="true"><use href="#n-photo"/></svg></i></a>
- <a href="#vision"><span data-es="Tu proyecto" data-en="Your project">Tu proyecto</span><i><svg aria-hidden="true"><use href="#n-play"/></svg></i></a>
+ <a href="#vision"><span data-es="Proyectos" data-en="Projects">Proyectos</span><i><svg aria-hidden="true"><use href="#n-play"/></svg></i></a>
  <a href="#contact"><span data-es="Contacto" data-en="Contact">Contacto</span><i><svg aria-hidden="true"><use href="#n-chat"/></svg></i></a>
 </nav>
 
@@ -293,13 +313,12 @@ body.past-card .wa-float{transform:scale(1)}
    </div>
   </div>
   <div class="card-acts">
-   <button class="btn" id="vcf"><svg><use href="#i-save"/></svg><span data-es="Guardar contacto" data-en="Save contact">Guardar contacto</span></button>
    <a class="btn solid" href="#contact"><span data-es="Pedir cotización" data-en="Get a quote">Pedir cotización</span></a>
    <a class="btn" href="tel:+17867728899"><svg><use href="#i-phone"/></svg><span data-es="Llamar" data-en="Call">Llamar</span></a>
    <a class="btn" href="https://wa.me/17867728899" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-   <button class="btn" id="share"><span data-es="Compartir tarjeta" data-en="Share card">Compartir tarjeta</span></button>
   </div>
-  <a class="scroll-hint" href="#build"><b></b><span data-es="Desliza: mira cómo levantamos una obra" data-en="Scroll: watch us raise a building">Desliza: mira cómo levantamos una obra</span></a>
+  <div class="card-links"><button type="button" id="vcf"><svg><use href="#i-save"/></svg><span data-es="Guardar contacto" data-en="Save contact">Guardar contacto</span></button><span aria-hidden="true">·</span><button type="button" id="share"><span data-es="Compartir tarjeta" data-en="Share card">Compartir tarjeta</span></button></div>
+  <a class="scroll-hint" href="#build"><b></b><span data-es="Desliza: mira lo que levantamos" data-en="Scroll: see what we build">Desliza: mira lo que levantamos</span></a>
  </div>
 </section>
 
@@ -310,17 +329,17 @@ body.past-card .wa-float{transform:scale(1)}
   <canvas id="gl" aria-label="3D animation: a block house being built"></canvas>
   <div class="build-ui">
    <div class="build-head">
-    <span class="kicker" data-es="Capítulo 02 · Cómo construimos" data-en="Chapter 02 · How we build">Capítulo 02 · Cómo construimos</span>
+    <span class="kicker" data-es="Capítulo 02 · Lo que levantamos" data-en="Chapter 02 · What we build">Capítulo 02 · Lo que levantamos</span>
     <h2 data-es="Bloque a bloque, a nivel y a plomo." data-en="Block by block, level and plumb.">Bloque a bloque, a nivel y a plomo.</h2>
    </div>
    <div>
     <div class="steps">
-     <div class="step" data-at="0"><b data-es="1 · La base" data-en="1 · The base">1 · La base</b><span data-es="Losa y trazado listos: el muro empieza derecho desde la primera hilada." data-en="Slab and layout ready: the wall starts straight from the first course.">Losa y trazado listos: el muro empieza derecho desde la primera hilada.</span></div>
-     <div class="step" data-at=".12"><b data-es="2 · Muros de bloque CMU" data-en="2 · CMU block walls">2 · Muros de bloque CMU</b><span data-es="Hilada por hilada, con traslape y vanos para puertas y ventanas." data-en="Course by course, running bond, openings for doors and windows.">Hilada por hilada, con traslape y vanos para puertas y ventanas.</span></div>
-     <div class="step" data-at=".66"><b data-es="3 · Dinteles y viga de amarre" data-en="3 · Lintels & bond beam">3 · Dinteles y viga de amarre</b><span data-es="Celdas rellenas y amarre listos para inspección." data-en="Grouted cells and tie beam, ready for inspection.">Celdas rellenas y amarre listos para inspección.</span></div>
-     <div class="step" data-at=".8"><b data-es="4 · Lista para el siguiente oficio" data-en="4 · Ready for the next trade">4 · Lista para el siguiente oficio</b><span data-es="Entregamos la estructura al siguiente oficio, a tiempo." data-en="We hand the structure to the next trade, on schedule.">Entregamos la estructura al siguiente oficio, a tiempo.</span></div>
+     <div class="step" data-at="0"><b data-es="Losa y trazado" data-en="Slab & layout">Losa y trazado</b><span data-es="Muros derechos desde la primera hilada." data-en="Walls true from the very first course.">Muros derechos desde la primera hilada.</span></div>
+     <div class="step" data-at=".12"><b data-es="Muros de bloque CMU" data-en="CMU block walls">Muros de bloque CMU</b><span data-es="Muros de carga y divisorios, con vanos para puertas y ventanas." data-en="Load-bearing and partition walls, with openings for doors and windows.">Muros de carga y divisorios, con vanos para puertas y ventanas.</span></div>
+     <div class="step" data-at=".66"><b data-es="Dinteles y viga de amarre" data-en="Lintels & bond beam">Dinteles y viga de amarre</b><span data-es="Celdas rellenas y amarre listos para inspección." data-en="Grouted cells and tie beam, ready for inspection.">Celdas rellenas y amarre listos para inspección.</span></div>
+     <div class="step" data-at=".8"><b data-es="Estructura de bloque lista" data-en="Block structure, done">Estructura de bloque lista</b><span data-es="Casas, ampliaciones, locales y edificios de mediana altura." data-en="Homes, additions, retail and mid-rise buildings.">Casas, ampliaciones, locales y edificios de mediana altura.</span></div>
     </div>
-    <a class="skip" href="#services" data-es="Saltar animación ↓" data-en="Skip animation ↓">Saltar animación ↓</a>
+    <a class="skip btn" href="#services" data-es="Saltar animación ↓" data-en="Skip animation ↓">Saltar animación ↓</a>
     <div class="meter" style="margin-top:18px">
      <div class="count"><span id="nblocks">0</span><small data-es="bloques colocados" data-en="blocks laid">bloques colocados</small></div>
      <div class="bar"><i id="bar"></i></div>
@@ -336,7 +355,7 @@ body.past-card .wa-float{transform:scale(1)}
   <div class="chap-head reveal">
    <span class="kicker" data-es="Capítulo 03 · Servicios" data-en="Chapter 03 · Services">Capítulo 03 · Servicios</span>
    <h2 data-es="La cuadrilla de albañilería que tu obra necesita." data-en="The masonry crew your project needs.">La cuadrilla de albañilería que tu obra necesita.</h2>
-   <p data-es="Trabajamos para contratistas generales y dueños de obra en el sur de la Florida, desde la planta baja hasta el último piso. We speak English." data-en="We work for general contractors and owners across South Florida, from ground level to the top floor. Hablamos español.">Trabajamos para contratistas generales y dueños de obra en el sur de la Florida, desde la planta baja hasta el último piso. We speak English.</p>
+   <p data-es="Albañilería y bloque en el sur de la Florida, desde la planta baja hasta el último piso. Hablamos español e inglés." data-en="Masonry and block across South Florida, from ground level to the top floor. We speak English and Spanish.">Albañilería y bloque en el sur de la Florida, desde la planta baja hasta el último piso. Hablamos español e inglés.</p>
   </div>
   <div class="svc">
    <article class="reveal"><span class="n">01</span><svg><use href="#i-block"/></svg><h3 data-es="Instalación de bloque (CMU)" data-en="Block installing (CMU)">Instalación de bloque (CMU)</h3><p data-es="Muros de carga y divisorios en bloque de concreto, nivelados y a plomo." data-en="Load-bearing and partition walls in concrete block, laid true and plumb.">Muros de carga y divisorios en bloque de concreto, nivelados y a plomo.</p></article>
@@ -344,7 +363,6 @@ body.past-card .wa-float{transform:scale(1)}
    <article class="reveal"><span class="n">03</span><svg><use href="#i-block"/></svg><h3 data-es="Dinteles y llenado de celdas" data-en="Lintels & cell fills">Dinteles y llenado de celdas</h3><p data-es="Vigas de amarre, dinteles y celdas rellenas, listas para inspección." data-en="Bond beams, lintels and grouted cells ready for inspection.">Vigas de amarre, dinteles y celdas rellenas, listas para inspección.</p></article>
    <article class="reveal"><span class="n">04</span><svg><use href="#i-block"/></svg><h3 data-es="Comercial y residencial" data-en="Commercial & residential">Comercial y residencial</h3><p data-es="Edificios de mediana altura, locales comerciales, ampliaciones y viviendas." data-en="Mid-rise buildings, retail ground floors, additions and homes.">Edificios de mediana altura, locales comerciales, ampliaciones y viviendas.</p></article>
   </div>
-  <div class="for reveal"><span data-es="Contratistas generales" data-en="General contractors">Contratistas generales</span><span data-es="Ampliaciones" data-en="Additions">Ampliaciones</span><span data-es="Casas nuevas" data-en="New homes">Casas nuevas</span><span data-es="Locales comerciales" data-en="Retail">Locales comerciales</span><span data-es="Edificios de mediana altura" data-en="Mid-rise">Edificios de mediana altura</span></div>
  </div>
 </section>
 
@@ -374,16 +392,16 @@ body.past-card .wa-float{transform:scale(1)}
 <section class="chap" id="vision" data-chap>
  <div class="wrap">
   <div class="chap-head reveal">
-   <span class="kicker" data-es="Capítulo 05 · Tu proyecto" data-en="Chapter 05 · Your project">Capítulo 05 · Tu proyecto</span>
-   <h2 data-es="Del terreno a la casa terminada." data-en="From bare lot to finished home.">Del terreno a la casa terminada.</h2>
-   <p data-es="Recorridos que muestran cómo avanza una obra de bloque, de principio a fin." data-en="Walkthroughs showing how a block project moves from start to finish.">Recorridos que muestran cómo avanza una obra de bloque, de principio a fin.</p>
+   <span class="kicker" data-es="Capítulo 05 · Proyectos" data-en="Chapter 05 · Projects">Capítulo 05 · Proyectos</span>
+   <h2 data-es="Ampliaciones y casas de bloque." data-en="Block additions and homes.">Ampliaciones y casas de bloque.</h2>
+   <p data-es="Recorridos en video de obras de bloque." data-en="Video walkthroughs of block projects.">Recorridos en video de obras de bloque.</p>
   </div>
   <div class="vids">
    <div class="vid-wrap reveal"><div class="vid"><video src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button></div><div class="cap"><span class="tag" data-es="Nuestra marca" data-en="Our brand">Nuestra marca</span><b data-es="Construido bloque a bloque" data-en="Built block by block">Construido bloque a bloque</b></div></div>
    <div class="vid-wrap reveal"><div class="vid"><video src="assets/video/ampliacion.mp4" poster="assets/img/ampliacion-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button></div><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Ampliación de bloque" data-en="Block addition">Ampliación de bloque</b></div></div>
    <div class="vid-wrap reveal"><div class="vid"><video src="assets/video/casa-nueva.mp4" poster="assets/img/casa-nueva-poster.jpg" playsinline preload="none"></video><button class="play" aria-label="Play"><i></i></button></div><div class="cap"><span class="tag" data-es="Demo con IA" data-en="AI demo">Demo con IA</span><b data-es="Casa nueva de bloque" data-en="New block home">Casa nueva de bloque</b></div></div>
   </div>
-  <p class="ai-note reveal" data-es="Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el proceso; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real." data-en="The addition and new-home walkthroughs are illustrative demos made with AI to show the process; they are not footage of real projects. The photos in the previous chapter are from real job sites.">Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el proceso; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real.</p>
+  <p class="ai-note reveal" data-es="Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el tipo de obra; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real." data-en="The addition and new-home walkthroughs are illustrative demos made with AI to show the kind of work; they are not footage of real projects. The photos in the previous chapter are from real job sites.">Los recorridos de ampliación y casa nueva son demos ilustrativos hechos con IA para mostrar el tipo de obra; no son fotos de proyectos reales. Las fotos del capítulo anterior sí son de obra real.</p>
  </div>
 </section>
 
@@ -404,7 +422,15 @@ body.past-card .wa-float{transform:scale(1)}
   </div>
   <form class="quote reveal" id="quote" onsubmit="return false">
    <h3 data-es="Pide tu cotización" data-en="Request a quote">Pide tu cotización</h3>
-   <p data-es="Elige el servicio y envía el mensaje por WhatsApp o correo." data-en="Pick a service and send it by WhatsApp or email.">Elige el servicio y envía el mensaje por WhatsApp o correo.</p>
+   <p data-es="Dinos quién eres y qué necesitas. El mensaje sale listo por WhatsApp." data-en="Tell us who you are and what you need. The message goes out ready on WhatsApp.">Dinos quién eres y qué necesitas. El mensaje sale listo por WhatsApp.</p>
+   <span class="qlabel" id="who-l" data-es="¿Quién eres?" data-en="Who are you?">¿Quién eres?</span>
+   <div class="chips" id="who" role="radiogroup" aria-labelledby="who-l">
+    <button type="button" role="radio" aria-checked="false" aria-pressed="false" data-es="Contratista" data-en="Contractor">Contratista</button>
+    <button type="button" role="radio" aria-checked="false" aria-pressed="false" data-es="Dueño de propiedad" data-en="Property owner">Dueño de propiedad</button>
+    <button type="button" role="radio" aria-checked="false" aria-pressed="false" data-es="Desarrollador" data-en="Developer">Desarrollador</button>
+    <button type="button" role="radio" aria-checked="false" aria-pressed="false" data-es="Otro" data-en="Other">Otro</button>
+   </div>
+   <span class="qlabel" data-es="¿Qué necesitas?" data-en="What do you need?">¿Qué necesitas?</span>
    <div class="chips" id="chips">
     <button type="button" aria-pressed="true" data-es="Muros de bloque" data-en="Block walls">Muros de bloque</button>
     <button type="button" aria-pressed="false" data-es="Rellenos y vanos" data-en="Infill & openings">Rellenos y vanos</button>
@@ -415,12 +441,13 @@ body.past-card .wa-float{transform:scale(1)}
    <label for="q-name" data-es="Tu nombre / empresa" data-en="Your name / company">Tu nombre / empresa</label>
    <input id="q-name" autocomplete="name">
    <label for="q-city" data-es="Ciudad de la obra" data-en="Project city">Ciudad de la obra</label>
-   <input id="q-city">
+   <input id="q-city" list="cities" autocomplete="address-level2">
+   <datalist id="cities"><option value="Miami"><option value="Hialeah"><option value="Doral"><option value="Kendall"><option value="Homestead"><option value="Miami Beach"><option value="Fort Lauderdale"><option value="Hollywood"><option value="Pembroke Pines"></datalist>
    <label for="q-msg" data-es="Detalles (tamaño, fechas…)" data-en="Details (size, dates…)">Detalles (tamaño, fechas…)</label>
    <textarea id="q-msg"></textarea>
    <div class="acts">
     <button type="button" class="btn solid" id="send-wa"><svg><use href="#i-wa"/></svg><span data-es="Enviar por WhatsApp" data-en="Send on WhatsApp">Enviar por WhatsApp</span></button>
-    <button type="button" class="btn" id="send-mail"><svg><use href="#i-mail"/></svg><span data-es="Enviar por correo" data-en="Send by email">Enviar por correo</span></button>
+    <button type="button" class="mail-link" id="send-mail"><svg><use href="#i-mail"/></svg><span data-es="o envíalo por correo" data-en="or send it by email">o envíalo por correo</span></button>
    </div>
   </form>
  </div>
@@ -435,6 +462,11 @@ body.past-card .wa-float{transform:scale(1)}
 </footer>
 
 <a class="wa-float" href="https://wa.me/17867728899" target="_blank" rel="noopener" aria-label="WhatsApp"><svg style="color:#fff"><use href="#i-wa"/></svg></a>
+<nav class="mbar" aria-label="Contacto rápido">
+ <a class="go" href="#contact"><svg><use href="#n-chat"/></svg><span data-es="Cotizar" data-en="Quote">Cotizar</span></a>
+ <a href="tel:+17867728899"><svg><use href="#i-phone"/></svg><span data-es="Llamar" data-en="Call">Llamar</span></a>
+ <a href="https://wa.me/17867728899" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+</nav>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -539,12 +571,16 @@ body.past-card .wa-float{transform:scale(1)}
  /* quote builder */
  var chips=[].slice.call(document.querySelectorAll('#chips button'));
  chips.forEach(function(c){c.onclick=function(){c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'))}});
+ var whos=[].slice.call(document.querySelectorAll('#who button'));
+ whos.forEach(function(c){c.onclick=function(){whos.forEach(function(o){var on=o===c;o.setAttribute('aria-pressed',String(on));o.setAttribute('aria-checked',String(on))})}});
+ window.jbMsg=function(){return msg()};
  function msg(){
   var s=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.textContent}).join(', ');
+  var wb=whos.filter(function(c){return c.getAttribute('aria-pressed')==='true'})[0],w=wb?wb.textContent:'';
   var n=document.getElementById('q-name').value.trim(),c=document.getElementById('q-city').value.trim(),m=document.getElementById('q-msg').value.trim();
   return lang==='es'
-   ?'Hola Jimmy Buildings, quiero una cotización.\nServicio: '+(s||'-')+(n?'\nNombre: '+n:'')+(c?'\nCiudad: '+c:'')+(m?'\nDetalles: '+m:'')
-   :'Hi Jimmy Buildings, I would like a quote.\nService: '+(s||'-')+(n?'\nName: '+n:'')+(c?'\nCity: '+c:'')+(m?'\nDetails: '+m:'');
+   ?'Hola Jimmy Buildings, quiero una cotización.'+(w?'\nSoy: '+w:'')+'\nServicio: '+(s||'-')+(n?'\nNombre: '+n:'')+(c?'\nCiudad: '+c:'')+(m?'\nDetalles: '+m:'')
+   :'Hi Jimmy Buildings, I would like a quote.'+(w?'\nI am: '+w:'')+'\nService: '+(s||'-')+(n?'\nName: '+n:'')+(c?'\nCity: '+c:'')+(m?'\nDetails: '+m:'');
  }
  document.getElementById('send-wa').onclick=function(){window.open('https://wa.me/17867728899?text='+encodeURIComponent(msg()),'_blank','noopener')};
  document.getElementById('send-mail').onclick=function(){location.href='mailto:jb@jimmybuildings.com?subject='+encodeURIComponent(lang==='es'?'Cotización · Jimmy Buildings':'Quote request · Jimmy Buildings')+'&body='+encodeURIComponent(msg())};
@@ -552,14 +588,17 @@ body.past-card .wa-float{transform:scale(1)}
 </script>
 
 <script type="module">
-import * as THREE from './assets/js/three.module.min.js';
+/* three.js loads only when the visitor approaches the 3D chapter */
+async function initBuild(){
+const THREE=await import('./assets/js/three.module.min.js');
+const lite=matchMedia('(max-width:760px),(pointer:coarse)').matches;
 
 const canvas=document.getElementById('gl'),sec=document.getElementById('build');
 let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){sec.classList.add('no-gl')}
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!lite,alpha:false,powerPreference:'high-performance'})}catch(e){sec.classList.add('no-gl')}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(devicePixelRatio,lite?1.25:1.75));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=lite?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 
@@ -570,7 +609,7 @@ const cam=new THREE.PerspectiveCamera(36,1,.1,100);
 
 scene.add(new THREE.HemisphereLight('#dfe8ff','#1B2B4C',.9));
 const sun=new THREE.DirectionalLight('#fff3dc',2.2);
-sun.position.set(8,14,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+sun.position.set(8,14,6);sun.castShadow=true;sun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);
 Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40});sun.shadow.bias=-.0005;
 scene.add(sun);
 const rim=new THREE.DirectionalLight('#FBB53F',.7);rim.position.set(-8,4,-6);scene.add(rim);
@@ -727,6 +766,13 @@ function frame(){
  renderer.render(scene,cam);
 }
 readScroll();prog=target;frame();
+}
+}
+{
+ const sec0=document.getElementById('build');let started=false;
+ const go=()=>{if(started)return;started=true;initBuild().catch(()=>sec0.classList.add('no-gl'))};
+ /* first scroll (wheel, touch, keyboard or anchor jump) starts it; already scrolled on load → start now */
+ if(scrollY>0)go();else addEventListener('scroll',go,{once:true,passive:true});
 }
 </script>
 </body>
